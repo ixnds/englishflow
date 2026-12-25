@@ -8,6 +8,7 @@ import {
   getInitialSkillsForLevel,
 } from "@/lib/mock-data";
 import { loadAccountsStore, saveAccountsStore } from "@/lib/storage";
+import { EmoteBurst, EmoteOverlay } from "@/components/ui/emote-overlay";
 import {
   AccountsStore,
   CEFRLevel,
@@ -39,6 +40,9 @@ interface AppStateContextValue {
   setTrack: (track: SkillTrackId) => void;
   toggleExpressMode: (enabled: boolean) => void;
   completeMission: (missionId: MissionId) => { xpGained: number; alreadyDone: boolean };
+  useStreakShield: () => boolean;
+  recordQuizResult: (scorePct: number, xpEarned: number) => void;
+  triggerEmote: (burst: Omit<EmoteBurst, "id">) => void;
   resetTodayMissions: () => void;
   addFrictionCard: (phrase: string, translation: string) => void;
   resetOnboarding: () => void;
@@ -54,6 +58,15 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   });
   const [hydrated, setHydrated] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [bursts, setBursts] = useState<EmoteBurst[]>([]);
+
+  const triggerEmote = (burst: Omit<EmoteBurst, "id">) => {
+    const id = `emote-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    setBursts((prev) => [...prev.slice(-2), { ...burst, id }]);
+    setTimeout(() => {
+      setBursts((prev) => prev.filter((b) => b.id !== id));
+    }, 3200);
+  };
 
   useEffect(() => {
     const loaded = loadAccountsStore();
@@ -178,7 +191,85 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       };
     });
 
-    return { xpGained, alreadyDone: false };
+    const xpGain = activeProfile.expressMode
+      ? mission.expressXpReward
+      : mission.xpReward;
+
+    triggerEmote({
+      emoji: "🎉",
+      title: `+${xpGain} XP · ${mission.title}`,
+      subtitle: "¡Disciplina en marcha! Sigue así.",
+      tone: "emerald",
+    });
+
+    return { xpGained: xpGain, alreadyDone: false };
+  };
+
+  const useStreakShield = (): boolean => {
+    const left = activeProfile.streakFreezesLeft ?? 2;
+    if (left <= 0) {
+      triggerEmote({
+        emoji: "💔",
+        title: "Sin escudos disponibles esta semana",
+        subtitle: "Completa una misión hoy para proteger tu racha.",
+        tone: "rose",
+      });
+      return false;
+    }
+    updateActiveProfile((curr) => ({
+      ...curr,
+      streakFreezesLeft: Math.max(0, (curr.streakFreezesLeft ?? 2) - 1),
+    }));
+    triggerEmote({
+      emoji: "🛡️",
+      title: "¡Escudo activado! Racha protegida",
+      subtitle: `Te queda${left - 1 === 1 ? "" : "n"} ${left - 1} escudo${left - 1 === 1 ? "" : "s"} esta semana.`,
+      tone: "amber",
+    });
+    return true;
+  };
+
+  const recordQuizResult = (scorePct: number, xpEarned: number) => {
+    updateActiveProfile((curr) => ({
+      ...curr,
+      totalXp: curr.totalXp + xpEarned,
+      lastQuizScorePct: scorePct,
+      skills: {
+        ...curr.skills,
+        reading: Math.min(100, curr.skills.reading + (scorePct >= 70 ? 4 : 2)),
+        vocabulary: Math.min(100, curr.skills.vocabulary + (scorePct >= 70 ? 4 : 2)),
+      },
+    }));
+
+    if (scorePct >= 90) {
+      triggerEmote({
+        emoji: "👑",
+        title: `¡Maestría total! ${scorePct}%`,
+        subtitle: `+${xpEarned} XP · Dominaste los verbos y estructuras.`,
+        tone: "emerald",
+      });
+    } else if (scorePct >= 70) {
+      triggerEmote({
+        emoji: "🔥",
+        title: `¡Gran desempeño! ${scorePct}%`,
+        subtitle: `+${xpEarned} XP · Ya entiendes la lógica detrás del inglés.`,
+        tone: "sky",
+      });
+    } else if (scorePct >= 50) {
+      triggerEmote({
+        emoji: "⚡",
+        title: `¡Buen avance! ${scorePct}%`,
+        subtitle: `+${xpEarned} XP · Repasa los tips y vuelve a intentarlo.`,
+        tone: "amber",
+      });
+    } else {
+      triggerEmote({
+        emoji: "🌱",
+        title: `¡Primer intento completado! ${scorePct}%`,
+        subtitle: `+${xpEarned} XP · Cada error de hoy es un acierto mañana.`,
+        tone: "rose",
+      });
+    }
   };
 
   const resetTodayMissions = () => {
@@ -246,11 +337,15 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setTrack,
         toggleExpressMode,
         completeMission,
+        useStreakShield,
+        recordQuizResult,
+        triggerEmote,
         resetTodayMissions,
         addFrictionCard,
         resetOnboarding,
       }}
     >
+      <EmoteOverlay bursts={bursts} />
       {children}
     </AppStateContext.Provider>
   );

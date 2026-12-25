@@ -8,25 +8,23 @@
 }
 
 :root {
-  --ef-bg: #f8fafc;
-  --ef-surface: #ffffff;
-  --ef-surface-elevated: #f1f5f9;
-  --ef-border: #e2e8f0;
-  --ef-text: #09090b;
+  --ef-bg: #eef2f6;
+  --ef-surface: rgba(255, 255, 255, 0.72);
+  --ef-surface-elevated: rgba(255, 255, 255, 0.88);
+  --ef-border: rgba(148, 163, 184, 0.28);
+  --ef-text: #0f172a;
   --ef-muted: #475569;
   --ef-accent: #10b981;
-  --ef-accent-soft: rgba(16, 185, 129, 0.12);
 }
 
 .dark {
-  --ef-bg: #09090b;
-  --ef-surface: #111827;
-  --ef-surface-elevated: #161f32;
-  --ef-border: #1f2937;
-  --ef-text: #f8fafc;
+  --ef-bg: #070b12;
+  --ef-surface: rgba(17, 25, 40, 0.56);
+  --ef-surface-elevated: rgba(24, 35, 56, 0.72);
+  --ef-border: rgba(255, 255, 255, 0.1);
+  --ef-text: #f1f5f9;
   --ef-muted: #94a3b8;
-  --ef-accent: #10b981;
-  --ef-accent-soft: rgba(16, 185, 129, 0.14);
+  --ef-accent: #34d399;
 }
 
 html,
@@ -40,6 +38,43 @@ body {
   overscroll-behavior-y: contain;
 }
 
+/* Chill ambient iOS Liquid Glass background mesh */
+.dark body {
+  background-image:
+    radial-gradient(60% 45% at 15% 0%, rgba(52, 211, 153, 0.11), transparent 70%),
+    radial-gradient(55% 45% at 90% 12%, rgba(96, 165, 250, 0.11), transparent 70%),
+    radial-gradient(50% 40% at 50% 100%, rgba(167, 139, 250, 0.08), transparent 70%);
+  background-attachment: fixed;
+}
+
+body {
+  background-image:
+    radial-gradient(60% 45% at 15% 0%, rgba(16, 185, 129, 0.09), transparent 70%),
+    radial-gradient(55% 45% at 90% 12%, rgba(56, 189, 248, 0.09), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* Liquid Glass surface utility */
+.liquid-glass {
+  background: var(--ef-surface);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--ef-border);
+  box-shadow:
+    0 8px 32px rgba(2, 6, 23, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.dark .liquid-glass {
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+* {
+  border-color: var(--ef-border);
+}
+
 /* Prevent iOS Safari auto-zoom on form inputs */
 @media screen and (max-width: 768px) {
   input,
@@ -49,11 +84,6 @@ body {
   }
 }
 
-* {
-  border-color: var(--ef-border);
-}
-
-/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -64,7 +94,4 @@ body {
 ::-webkit-scrollbar-thumb {
   background: rgba(148, 163, 184, 0.25);
   border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.4);
 }

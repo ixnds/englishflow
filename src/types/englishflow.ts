@@ -129,6 +129,7 @@ export interface UserProfile {
   completedMissionIds: MissionId[];
   skills: SkillRadarScores;
   diagnostic?: DiagnosticReport;
+  lastQuizScorePct?: number;
   frictionCards: SrsCard[];
 }
 

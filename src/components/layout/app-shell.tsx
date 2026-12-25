@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  BookOpenCheck,
   Calendar,
   Flame,
   Home,
@@ -30,6 +31,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const navItems = [
     { href: "/", label: "Inicio", icon: Home, match: pathname === "/" },
     {
+      href: "/verbs",
+      label: "Verbos",
+      icon: BookOpenCheck,
+      match: pathname.startsWith("/verbs"),
+    },
+    {
       href: `/mission/${nextMission.id}`,
       label: "Practicar",
       icon: PlayCircle,
@@ -43,7 +50,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     },
     {
       href: "/profile",
-      label: "Mi Cuenta",
+      label: "Cuenta",
       icon: User,
       match: pathname === "/profile",
     },
@@ -51,8 +58,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col pb-24 md:pb-12">
-      {/* Persistent Top Navigation Header with iOS safe-area top padding */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-[#1F2937] bg-[#f8fafc]/90 dark:bg-[#09090B]/90 backdrop-blur-lg pt-[env(safe-area-inset-top)]">
+      {/* Persistent Top Navigation Header with Liquid Glass */}
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#eef2f6]/75 dark:bg-[#070B12]/70 backdrop-blur-2xl pt-[env(safe-area-inset-top)]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           {/* Left: Brand Logo -> Always goes to Dashboard */}
           <div className="flex items-center gap-6">
@@ -158,12 +165,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Page Body */}
       <div className="flex-1">{children}</div>
 
-      {/* Persistent Mobile Bottom Navigation Bar with iOS Home Indicator safe-area */}
+      {/* Persistent Mobile Bottom Navigation Bar with iOS Liquid Glass + Home Indicator safe-area */}
       <nav
         aria-label="Navegación móvil"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/80 dark:border-[#1F2937] bg-[#f8fafc]/95 dark:bg-[#09090B]/95 backdrop-blur-lg px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/10 bg-[#eef2f6]/85 dark:bg-[#070B12]/80 backdrop-blur-2xl px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
       >
-        <div className="grid grid-cols-4 gap-1 max-w-md mx-auto">
+        <div className="grid grid-cols-5 gap-1 max-w-md mx-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
