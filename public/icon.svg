@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#09090B" />
+  <circle cx="64" cy="64" r="46" stroke="url(#ef_grad)" stroke-opacity="0.35" stroke-width="2" />
+  <rect x="26" y="50" width="9" height="28" rx="4.5" fill="url(#ef_grad)" />
+  <rect x="42" y="38" width="9" height="52" rx="4.5" fill="url(#ef_grad)" />
+  <rect x="59.5" y="28" width="9" height="72" rx="4.5" fill="url(#ef_grad)" />
+  <rect x="77" y="40" width="9" height="48" rx="4.5" fill="url(#ef_grad)" />
+  <rect x="93" y="51" width="9" height="26" rx="4.5" fill="url(#ef_grad)" />
+  <defs>
+    <linearGradient id="ef_grad" x1="26" y1="28" x2="102" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10B981" />
+      <stop offset="1" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+</svg>

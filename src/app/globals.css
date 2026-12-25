@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --ef-bg: #f8fafc;
+  --ef-surface: #ffffff;
+  --ef-surface-elevated: #f1f5f9;
+  --ef-border: #e2e8f0;
+  --ef-text: #09090b;
+  --ef-muted: #475569;
+  --ef-accent: #10b981;
+  --ef-accent-soft: rgba(16, 185, 129, 0.12);
+}
+
+.dark {
+  --ef-bg: #09090b;
+  --ef-surface: #111827;
+  --ef-surface-elevated: #161f32;
+  --ef-border: #1f2937;
+  --ef-text: #f8fafc;
+  --ef-muted: #94a3b8;
+  --ef-accent: #10b981;
+  --ef-accent-soft: rgba(16, 185, 129, 0.14);
+}
+
+html,
+body {
+  background-color: var(--ef-bg);
+  color: var(--ef-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+/* Prevent iOS Safari auto-zoom on form inputs */
+@media screen and (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+* {
+  border-color: var(--ef-border);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}
