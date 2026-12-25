@@ -7,24 +7,65 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-:root {
-  --ef-bg: #eef2f6;
-  --ef-surface: rgba(255, 255, 255, 0.72);
-  --ef-surface-elevated: rgba(255, 255, 255, 0.88);
+:root,
+[data-palette="aurora"] {
+  --ef-bg: #eef3f8;
+  --ef-surface: rgba(255, 255, 255, 0.74);
+  --ef-surface-elevated: rgba(255, 255, 255, 0.9);
   --ef-border: rgba(148, 163, 184, 0.28);
   --ef-text: #0f172a;
   --ef-muted: #475569;
-  --ef-accent: #10b981;
+  --ef-accent-1: #34d399;
+  --ef-accent-2: #38bdf8;
+  --ef-accent-3: #a78bfa;
+  --ef-glow-1: rgba(52, 211, 153, 0.22);
+  --ef-glow-2: rgba(56, 189, 248, 0.18);
+  --ef-glow-3: rgba(167, 139, 250, 0.14);
+}
+
+[data-palette="sunset"] {
+  --ef-accent-1: #fb7185;
+  --ef-accent-2: #fbbf24;
+  --ef-accent-3: #f472b6;
+  --ef-glow-1: rgba(251, 113, 133, 0.22);
+  --ef-glow-2: rgba(251, 191, 36, 0.18);
+  --ef-glow-3: rgba(244, 114, 182, 0.14);
+}
+
+[data-palette="ocean"] {
+  --ef-accent-1: #22d3ee;
+  --ef-accent-2: #60a5fa;
+  --ef-accent-3: #818cf8;
+  --ef-glow-1: rgba(34, 211, 238, 0.22);
+  --ef-glow-2: rgba(96, 165, 250, 0.18);
+  --ef-glow-3: rgba(129, 140, 248, 0.14);
+}
+
+[data-palette="lavender"] {
+  --ef-accent-1: #c084fc;
+  --ef-accent-2: #818cf8;
+  --ef-accent-3: #f472b6;
+  --ef-glow-1: rgba(192, 132, 252, 0.24);
+  --ef-glow-2: rgba(129, 140, 248, 0.18);
+  --ef-glow-3: rgba(244, 114, 182, 0.14);
+}
+
+[data-palette="matcha"] {
+  --ef-accent-1: #4ade80;
+  --ef-accent-2: #2dd4bf;
+  --ef-accent-3: #a3e635;
+  --ef-glow-1: rgba(74, 222, 128, 0.22);
+  --ef-glow-2: rgba(45, 212, 191, 0.18);
+  --ef-glow-3: rgba(163, 230, 53, 0.14);
 }
 
 .dark {
-  --ef-bg: #070b12;
-  --ef-surface: rgba(17, 25, 40, 0.56);
-  --ef-surface-elevated: rgba(24, 35, 56, 0.72);
-  --ef-border: rgba(255, 255, 255, 0.1);
+  --ef-bg: #080c15;
+  --ef-surface: rgba(17, 25, 42, 0.58);
+  --ef-surface-elevated: rgba(24, 35, 58, 0.74);
+  --ef-border: rgba(255, 255, 255, 0.11);
   --ef-text: #f1f5f9;
   --ef-muted: #94a3b8;
-  --ef-accent: #34d399;
 }
 
 html,
@@ -36,39 +77,51 @@ body {
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: contain;
+  transition: background-color 0.35s ease;
 }
 
-/* Chill ambient iOS Liquid Glass background mesh */
+/* Chill ambient iOS Liquid Glass background mesh driven by user's palette */
 .dark body {
   background-image:
-    radial-gradient(60% 45% at 15% 0%, rgba(52, 211, 153, 0.11), transparent 70%),
-    radial-gradient(55% 45% at 90% 12%, rgba(96, 165, 250, 0.11), transparent 70%),
-    radial-gradient(50% 40% at 50% 100%, rgba(167, 139, 250, 0.08), transparent 70%);
+    radial-gradient(65% 48% at 12% 0%, var(--ef-glow-1), transparent 72%),
+    radial-gradient(58% 46% at 92% 10%, var(--ef-glow-2), transparent 72%),
+    radial-gradient(55% 42% at 50% 100%, var(--ef-glow-3), transparent 72%);
   background-attachment: fixed;
 }
 
 body {
   background-image:
-    radial-gradient(60% 45% at 15% 0%, rgba(16, 185, 129, 0.09), transparent 70%),
-    radial-gradient(55% 45% at 90% 12%, rgba(56, 189, 248, 0.09), transparent 70%);
+    radial-gradient(65% 48% at 12% 0%, var(--ef-glow-1), transparent 72%),
+    radial-gradient(58% 46% at 92% 10%, var(--ef-glow-2), transparent 72%);
   background-attachment: fixed;
 }
 
 /* Liquid Glass surface utility */
 .liquid-glass {
   background: var(--ef-surface);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
   border: 1px solid var(--ef-border);
   box-shadow:
-    0 8px 32px rgba(2, 6, 23, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 10px 32px rgba(2, 6, 23, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .dark .liquid-glass {
   box-shadow:
-    0 12px 36px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 14px 38px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+.ef-gradient-bg {
+  background-image: linear-gradient(135deg, var(--ef-accent-1), var(--ef-accent-2));
+}
+
+.ef-gradient-text {
+  background-image: linear-gradient(135deg, var(--ef-accent-1), var(--ef-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 * {

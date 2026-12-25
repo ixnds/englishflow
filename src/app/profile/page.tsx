@@ -23,10 +23,11 @@ import {
   SKILL_TRACKS,
   computeAchievements,
 } from "@/lib/mock-data";
+import { THEME_PALETTES } from "@/lib/palettes";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CEFRLevel, SkillTrackId } from "@/types/englishflow";
+import { CEFRLevel, SkillTrackId, ThemePaletteId } from "@/types/englishflow";
 import { cn } from "@/lib/utils";
 
 export default function ProfilePage() {
@@ -36,6 +37,8 @@ export default function ProfilePage() {
     profile,
     hasActiveAccount,
     hydrated,
+    palette,
+    setPalette,
     selectAccount,
     signOutToSwitcher,
     updateProfile,
@@ -260,7 +263,41 @@ export default function ProfilePage() {
                     ))}
                   </div>
                 </div>
-                <Button type="submit" size="sm">
+                    <div className="space-y-2 pt-1">
+                      <label className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        Colores y estilo de tu app
+                      </label>
+                      <div className="grid grid-cols-5 gap-2">
+                        {THEME_PALETTES.map((pal) => {
+                          const isCurrent = palette === pal.id;
+                          return (
+                            <button
+                              key={pal.id}
+                              type="button"
+                              onClick={() => setPalette(pal.id as ThemePaletteId)}
+                              title={`${pal.name}: ${pal.description}`}
+                              className={cn(
+                                "rounded-xl border p-2 flex flex-col items-center gap-1 transition-all cursor-pointer",
+                                isCurrent
+                                  ? "border-white/70 bg-white/10 scale-105"
+                                  : "border-white/10 bg-white/[0.03] hover:border-white/30"
+                              )}
+                            >
+                              <span
+                                className="h-5 w-full rounded-md"
+                                style={{
+                                  backgroundImage: `linear-gradient(135deg, ${pal.swatch[0]}, ${pal.swatch[1]})`,
+                                }}
+                              />
+                              <span className="text-[10px] font-semibold truncate w-full text-center">
+                                {pal.name}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  <Button type="submit" size="sm">
                   {savedNotice ? (
                     <>
                       <Check className="h-3.5 w-3.5" />

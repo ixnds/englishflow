@@ -8,7 +8,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-emerald-500 text-zinc-950 hover:bg-emerald-400 shadow-[0_0_24px_rgba(16,185,129,0.22)]",
+          "ef-gradient-bg text-slate-950 font-bold hover:brightness-105 shadow-[0_6px_24px_var(--ef-glow-1)]",
         secondary:
           "bg-slate-200/80 text-zinc-900 hover:bg-slate-200 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:bg-slate-800 border border-slate-300/70 dark:border-slate-700/80",
         outline:

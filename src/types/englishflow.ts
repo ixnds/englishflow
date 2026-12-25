@@ -13,6 +13,8 @@ export type SkillKey =
 
 export type ReminderChannel = "app_push" | "email" | "ics_manual" | "none";
 
+export type ThemePaletteId = "aurora" | "sunset" | "ocean" | "lavender" | "matcha";
+
 export interface SkillTrack {
   id: SkillTrackId;
   name: string;
@@ -130,6 +132,7 @@ export interface UserProfile {
   skills: SkillRadarScores;
   diagnostic?: DiagnosticReport;
   lastQuizScorePct?: number;
+  themePalette?: ThemePaletteId;
   frictionCards: SrsCard[];
 }
 

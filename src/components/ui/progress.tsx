@@ -18,7 +18,7 @@ export function Progress({ value, className, indicatorClassName }: ProgressProps
     >
       <div
         className={cn(
-          "h-full rounded-full bg-emerald-500 transition-all duration-300 ease-out",
+          "h-full rounded-full ef-gradient-bg transition-all duration-300 ease-out",
           indicatorClassName
         )}
         style={{ width: `${clamped}%` }}

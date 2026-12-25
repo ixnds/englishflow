@@ -9,6 +9,7 @@ import {
   Flame,
   Home,
   Moon,
+  Palette,
   PlayCircle,
   Sun,
   User,
@@ -16,13 +17,27 @@ import {
 } from "lucide-react";
 import { useAppState } from "@/components/providers/app-state-provider";
 import { DAILY_MISSIONS } from "@/lib/mock-data";
+import { THEME_PALETTES } from "@/lib/palettes";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { profile, theme, toggleTheme, toggleExpressMode } = useAppState();
+  const { profile, theme, palette, toggleTheme, setPalette, toggleExpressMode, triggerEmote } =
+    useAppState();
+
+  const handleCyclePalette = () => {
+    const idx = THEME_PALETTES.findIndex((p) => p.id === palette);
+    const next = THEME_PALETTES[(idx + 1) % THEME_PALETTES.length];
+    setPalette(next.id);
+    triggerEmote({
+      emoji: next.emoji,
+      title: `Tema: ${next.name}`,
+      subtitle: next.description,
+      tone: "sky",
+    });
+  };
 
   const nextMission =
     DAILY_MISSIONS.find((m) => !profile.completedMissionIds.includes(m.id)) ??
@@ -129,6 +144,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 ariaLabel="Activar Modo Express de 10 minutos"
               />
             </div>
+
+            <button
+              type="button"
+              onClick={handleCyclePalette}
+              aria-label="Cambiar paleta de colores"
+              title="Cambiar colores de la app"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-[#1F2937] bg-white dark:bg-[#111827] hover:border-emerald-500/50 transition-colors cursor-pointer"
+            >
+              <Palette className="h-4 w-4 text-sky-400" />
+            </button>
 
             <button
               type="button"

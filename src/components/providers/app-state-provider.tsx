@@ -16,6 +16,7 @@ import {
   MissionId,
   SkillTrackId,
   SrsCard,
+  ThemePaletteId,
   UserProfile,
 } from "@/types/englishflow";
 
@@ -25,8 +26,10 @@ interface AppStateContextValue {
   hasActiveAccount: boolean;
   hydrated: boolean;
   theme: "dark" | "light";
+  palette: ThemePaletteId;
   sessions: CalendarSession[];
   toggleTheme: () => void;
+  setPalette: (palette: ThemePaletteId) => void;
   selectAccount: (profileId: string) => void;
   createAccount: (params: {
     name: string;
@@ -92,6 +95,23 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       FALLBACK_PROFILE
     );
   }, [store]);
+
+  const palette: ThemePaletteId = activeProfile.themePalette ?? "aurora";
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.setAttribute("data-palette", palette);
+    }
+  }, [palette]);
+
+  const setPalette = (nextPalette: ThemePaletteId) => {
+    if (typeof document !== "undefined") {
+      document.documentElement.setAttribute("data-palette", nextPalette);
+    }
+    if (store.activeProfileId) {
+      updateActiveProfile((curr) => ({ ...curr, themePalette: nextPalette }));
+    }
+  };
 
   const hasActiveAccount = Boolean(
     store.activeProfileId &&
@@ -327,8 +347,10 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         hasActiveAccount,
         hydrated,
         theme,
+        palette,
         sessions,
         toggleTheme,
+        setPalette,
         selectAccount,
         createAccount,
         signOutToSwitcher,

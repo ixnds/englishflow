@@ -114,8 +114,9 @@ export function MissionWorkspace({ missionId }: { missionId: string }) {
       }
       setPlayingLineIdx(i);
       const currentText = dialogue.lines[i].fullText;
+      const speakerIdx = i % 2;
       i += 1;
-      speakEnglish(currentText, { rate, onEnd: playNext });
+      speakEnglish(currentText, { rate, speakerIndex: speakerIdx, onEnd: playNext });
     };
     playNext();
   };

@@ -342,27 +342,100 @@ export function getTieredPatternExercise(level: CEFRLevel) {
   };
 }
 
-export function getTieredSpeakingTurns(level: CEFRLevel) {
+export interface SpeakingGameTurn {
+  tutorLine: string;
+  hint: string;
+  sampleReply: string;
+  coachTip: string;
+  choices: {
+    id: string;
+    text: string;
+    isNatural: boolean;
+    why: string;
+  }[];
+}
+
+export function getTieredSpeakingTurns(level: CEFRLevel): SpeakingGameTurn[] {
   const tier = getTierForLevel(level);
   if (tier === "beginner") {
     return [
       {
-        tutorLine: "Hi! Nice to meet you. Where are you from?",
-        hint: "Di de dónde eres en voz alta (ej. 'I'm from Chile / Mexico / Colombia').",
-        sampleReply: "Hi! Nice to meet you too. I'm from Chile.",
-        coachTip: "Pronuncia 'I'm' como una sola sílaba fluida (/aɪm/) y la 'h' de 'Hi' suave como una 'j' ligera.",
+        tutorLine: "Hi! Nice to meet you. How old are you and where are you from?",
+        hint: "Elige la respuesta natural sin caer en 'I have ... years'.",
+        sampleReply: "Nice to meet you too! I'm 26 years old and I'm from Chile.",
+        coachTip: "La edad en inglés siempre usa 'I am' (I'm 26), nunca 'I have 26'.",
+        choices: [
+          {
+            id: "a",
+            text: "I have 26 years and I come of Chile.",
+            isNatural: false,
+            why: "Calco del español: usa 'I'm 26 years old' y 'from Chile'.",
+          },
+          {
+            id: "b",
+            text: "Nice to meet you too! I'm 26 and I'm from Chile.",
+            isNatural: true,
+            why: "¡Exacto! Corto, amable y 100% natural.",
+          },
+          {
+            id: "c",
+            text: "My age is 26 and my country is Chile.",
+            isNatural: false,
+            why: "Se entiende, pero suena muy robótico en una charla normal.",
+          },
+        ],
       },
       {
-        tutorLine: "Awesome! What do you like to do on weekends?",
-        hint: "Usa 'I like to...' + una actividad sencilla.",
-        sampleReply: "On weekends, I like to relax, watch movies, and spend time with family.",
-        coachTip: "Ojo con la 's' al inicio de 'spend': evita poner una 'e' antes (no digas 'espend', solo 'ssspend').",
+        tutorLine: "Awesome! What do you usually do on weekends?",
+        hint: "Elige la forma fluida para hablar de tus gustos.",
+        sampleReply: "On weekends, I like to relax, watch movies, and grab coffee.",
+        coachTip: "Usa 'I like to...' o 'I usually...' para rutinas actuales.",
+        choices: [
+          {
+            id: "a",
+            text: "On weekends, I like to relax and grab coffee with friends.",
+            isNatural: true,
+            why: "¡Perfecto! 'Grab coffee' es la expresión cotidiana más usada.",
+          },
+          {
+            id: "b",
+            text: "The weekends I use to rest and see movies.",
+            isNatural: false,
+            why: "'Use to' es solo para el pasado; usa 'usually' o 'like to' + 'watch movies'.",
+          },
+          {
+            id: "c",
+            text: "In weekends I am doing relaxation.",
+            isNatural: false,
+            why: "Se dice 'on weekends' y simplemente 'I relax'.",
+          },
+        ],
       },
       {
         tutorLine: "That sounds great! Have a wonderful day.",
-        hint: "Agradece y despídete con calma.",
-        sampleReply: "Thank you! Have a great day too.",
-        coachTip: "Para la 'th' de 'Thank you', toca suavemente la punta de la lengua entre los dientes.",
+        hint: "Responde y despídete con calidez natural.",
+        sampleReply: "Thanks! Have a great day too.",
+        coachTip: "Toca la lengua suave entre los dientes para la 'th' de 'Thanks'.",
+        choices: [
+          {
+            id: "a",
+            text: "Equal for you, goodbye.",
+            isNatural: false,
+            why: "'Igual para ti' en inglés es 'You too!' o 'Same to you!'.",
+          },
+          {
+            id: "b",
+            text: "Thanks! You too — have a great day!",
+            isNatural: true,
+            why: "¡Súper natural! 'You too!' es la respuesta estándar.",
+          },
+          {
+            id: "c",
+            text: "Thank you for your good day wish.",
+            isNatural: false,
+            why: "Demasiado formal y literal.",
+          },
+        ],
       },
     ];
   }
@@ -370,42 +443,162 @@ export function getTieredSpeakingTurns(level: CEFRLevel) {
     return [
       {
         tutorLine: "Hey! How has your week been going so far?",
-        hint: "Cuenta brevemente cómo ha sido tu semana usando 'Pretty good' o 'A bit busy'.",
-        sampleReply: "Pretty good! A bit busy, but I'm making time to practice my English every day.",
-        coachTip: "Enlaza 'a bit busy' sin pausas secas para sonar más fluido.",
+        hint: "Elige cómo responder de forma relajada y auténtica.",
+        sampleReply: "Pretty good! A bit busy, but I'm making time to practice English.",
+        coachTip: "'Pretty good' suena mucho más natural que 'Very fine, thank you'.",
+        choices: [
+          {
+            id: "a",
+            text: "Pretty good! A bit busy, but I'm getting through it.",
+            isNatural: true,
+            why: "¡Genial! 'Pretty good' + 'getting through it' suena súper fluido.",
+          },
+          {
+            id: "b",
+            text: "Very fine, thank you, and you?",
+            isNatural: false,
+            why: "Es correcto de libro, pero casi nadie responde 'very fine' en la vida real.",
+          },
+          {
+            id: "c",
+            text: "My week has being very occupied.",
+            isNatural: false,
+            why: "Error gramatical ('has been') y 'occupied' es para baños o sillas; usa 'busy'.",
+          },
+        ],
       },
       {
-        tutorLine: "That's awesome! What's been the trickiest part of learning English for you?",
-        hint: "Comenta si te cuesta más escuchar rápido, hablar o recordar vocabulario.",
-        sampleReply: "Honestly, understanding native speakers when they talk fast is still a bit tricky.",
-        coachTip: "Usar 'Honestly,' al principio te da 1 segundo natural para pensar tu frase.",
+        tutorLine: "What's been the trickiest part of learning English for you?",
+        hint: "Comenta sobre tu oído o vocabulario sin traducir literal.",
+        sampleReply: "Honestly, catching fast native speakers is still a bit tricky.",
+        coachTip: "Empezar con 'Honestly,' te da un segundo natural para ordenar tu idea.",
+        choices: [
+          {
+            id: "a",
+            text: "For me is difficult when they talk fast.",
+            isNatural: false,
+            why: "Falta el sujeto 'It': 'For me, it's difficult when...'.",
+          },
+          {
+            id: "b",
+            text: "Honestly, catching fast native speakers is still tricky.",
+            isNatural: true,
+            why: "¡Exacto! 'Catching' (captar) y 'tricky' suenan muy naturales.",
+          },
+          {
+            id: "c",
+            text: "Actually I don't realize fast people.",
+            isNatural: false,
+            why: "Falso amigo: 'realize' es darse cuenta, no entender.",
+          },
+        ],
       },
       {
         tutorLine: "Totally normal — you're doing great! Keep it up.",
-        hint: "Responde con naturalidad agradeciendo el ánimo.",
+        hint: "Agradece el ánimo como un hablante fluido.",
         sampleReply: "Thanks a lot! I really appreciate it.",
-        coachTip: "¡Muy bien! 'I really appreciate it' es oro puro en el inglés cotidiano.",
+        coachTip: "'I really appreciate it' es oro puro en el inglés cotidiano.",
+        choices: [
+          {
+            id: "a",
+            text: "Thanks a lot! I really appreciate it.",
+            isNatural: true,
+            why: "¡10/10! Cálido, directo y natural.",
+          },
+          {
+            id: "b",
+            text: "I give you thanks for your motivation.",
+            isNatural: false,
+            why: "Traducción literal del español; usa 'Thanks!' o 'I appreciate it'.",
+          },
+          {
+            id: "c",
+            text: "Yes, I am agree with you.",
+            isNatural: false,
+            why: "Nunca digas 'I am agree' — es 'I agree' sin 'am'.",
+          },
+        ],
       },
     ];
   }
   return [
     {
-      tutorLine: "If you could work from anywhere in the world for a month, where would you go?",
-      hint: "Usa 'I would probably...' y da una razón concreta.",
-      sampleReply: "I'd probably pick a coastal town with great coffee and reliable Wi-Fi so I could unwind after work.",
-      coachTip: "Usar la contracción 'I'd' en lugar de 'I would' marca la diferencia entre B1 y C1.",
+      tutorLine: "If you could work from anywhere for a month, where would you go?",
+      hint: "Elige la respuesta con contracción y vocabulario C1.",
+      sampleReply: "I'd probably pick a coastal town with great coffee so I could unwind.",
+      coachTip: "Usar 'I'd' en lugar de 'I would' marca fluidez C1.",
+      choices: [
+        {
+          id: "a",
+          text: "I'd probably pick a coastal town with great coffee so I could unwind.",
+          isNatural: true,
+          why: "¡Brillante! 'I'd probably pick' y 'unwind' (desconectar) suenan nativos.",
+        },
+        {
+          id: "b",
+          text: "If I can, I will go to a beach city for rest.",
+          isNatural: false,
+          why: "Mezcla tiempos hipotéticos ('would') con reales ('can/will').",
+        },
+        {
+          id: "c",
+          text: "I would select a maritime location for relaxation.",
+          isNatural: false,
+          why: "Demasiado rebuscado para una charla informal.",
+        },
+      ],
     },
     {
-      tutorLine: "Love that! What usually helps you stay disciplined with a big personal goal?",
-      hint: "Habla de hábitos pequeños o constancia.",
-      sampleReply: "In the long run, keeping the daily barrier low works way better than relying on motivation alone.",
-      coachTip: "'Relying on' y 'in the long run' dan precisión nativa inmediata.",
+      tutorLine: "What usually helps you stay disciplined with a big personal goal?",
+      hint: "Elige la expresión idiomática precisa.",
+      sampleReply: "In the long run, keeping the daily barrier low beats relying on willpower.",
+      coachTip: "'In the long run' y 'beats' aportan fuerza y naturalidad.",
+      choices: [
+        {
+          id: "a",
+          text: "In the long run, keeping the daily barrier low beats relying on willpower.",
+          isNatural: true,
+          why: "¡Nivel C1! Idiomático, claro y persuasivo.",
+        },
+        {
+          id: "b",
+          text: "In the large time, doing small things is winning to motivation.",
+          isNatural: false,
+          why: "Calco de 'a largo plazo': en inglés es 'in the long run'.",
+        },
+        {
+          id: "c",
+          text: "It depends of my daily mood and energy.",
+          isNatural: false,
+          why: "Siempre es 'depends on', nunca 'depends of'.",
+        },
+      ],
     },
     {
       tutorLine: "Couldn't agree more. Thanks for sharing!",
-      hint: "Cierra la conversación con calidez natural.",
+      hint: "Cierra con una respuesta nativa y cercana.",
       sampleReply: "Anytime! Always fun chatting with you.",
-      coachTip: "'Anytime!' es una respuesta súper natural cuando alguien te agradece.",
+      coachTip: "'Anytime!' es la forma más amigable de responder a un agradecimiento.",
+      choices: [
+        {
+          id: "a",
+          text: "It is nothing, until next time.",
+          isNatural: false,
+          why: "Calco de 'de nada'; usa 'Anytime!' o 'No problem at all!'.",
+        },
+        {
+          id: "b",
+          text: "Anytime! Always fun chatting with you.",
+          isNatural: true,
+          why: "¡Exacto! Fluido y cercano.",
+        },
+        {
+          id: "c",
+          text: "You are welcomed for my opinion.",
+          isNatural: false,
+          why: "Se dice 'You're welcome' (sin -ed).",
+        },
+      ],
     },
   ];
 }
