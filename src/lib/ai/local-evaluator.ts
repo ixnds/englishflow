@@ -1,23 +1,35 @@
-import { NextResponse } from "next/server";
-import { buildRoleplaySystemPrompt } from "@/lib/ai/prompts";
-import { CEFRLevel, SkillTrackId } from "@/types/englishflow";
+import { CEFRLevel } from "@/types/englishflow";
 
-interface RoleplayRequest {
-  userTurn?: string;
-  tutorPrompt?: string;
-  sampleReply?: string;
-  level?: CEFRLevel;
-  track?: SkillTrackId;
+export interface RoleplayFeedback {
+  heardText: string;
+  score: number;
+  clarity: string;
+  reply: string;
+  gentleFix: string;
+  naturalUpgrade?: string | null;
 }
 
-function analyzeSpanishSpeakerSpeech(transcript: string, level: CEFRLevel) {
+export interface WritingFeedback {
+  correction: {
+    original: string;
+    fixed: string;
+    diffs: { removed: string; added: string; note: string }[];
+  };
+  casual: string;
+  professional: string;
+}
+
+export function evaluateSpeakingLocally(
+  transcript: string,
+  level: CEFRLevel
+): RoleplayFeedback {
   const clean = transcript.trim();
   const lower = clean.toLowerCase();
   const words = clean.split(/\s+/).filter(Boolean);
 
-  // Detect real Spanish -> English transfer traps
   if (/\bi have \d+\s*(year|years)\b/i.test(clean)) {
     return {
+      heardText: clean,
       clarity: "Buen intento · Trampa del español detectada",
       reply: "Awesome! Thanks for sharing that with me.",
       gentleFix:
@@ -29,6 +41,7 @@ function analyzeSpanishSpeakerSpeech(transcript: string, level: CEFRLevel) {
 
   if (/\bi am agree\b/i.test(clean)) {
     return {
+      heardText: clean,
       clarity: "Claro · Pequeño ajuste natural",
       reply: "Glad we're on the same page!",
       gentleFix:
@@ -40,6 +53,7 @@ function analyzeSpanishSpeakerSpeech(transcript: string, level: CEFRLevel) {
 
   if (/\bi going to\b/i.test(clean)) {
     return {
+      heardText: clean,
       clarity: "Se entiende bien · Falta auxiliar",
       reply: "Sounds like a nice plan!",
       gentleFix:
@@ -51,6 +65,7 @@ function analyzeSpanishSpeakerSpeech(transcript: string, level: CEFRLevel) {
 
   if (/\bthanks for help\b/i.test(clean)) {
     return {
+      heardText: clean,
       clarity: "Muy amable · Ajuste de -ing",
       reply: "Anytime! Happy to help.",
       gentleFix:
@@ -62,6 +77,7 @@ function analyzeSpanishSpeakerSpeech(transcript: string, level: CEFRLevel) {
 
   if (/\bdepend(s)? of\b/i.test(clean)) {
     return {
+      heardText: clean,
       clarity: "Muy claro · Preposición clave",
       reply: "Totally makes sense — flexibility helps.",
       gentleFix:
@@ -73,6 +89,7 @@ function analyzeSpanishSpeakerSpeech(transcript: string, level: CEFRLevel) {
 
   if (words.length <= 2) {
     return {
+      heardText: clean,
       clarity: "Te escuché bien · ¡Anímate a alargar un poco!",
       reply: `Got it! "${clean}" is a great start. Can you add one more detail?`,
       gentleFix:
@@ -90,6 +107,7 @@ function analyzeSpanishSpeakerSpeech(transcript: string, level: CEFRLevel) {
         : "¡Súper claro! Tu respuesta se entendió a la primera.";
 
   return {
+    heardText: clean,
     clarity: praised,
     reply:
       lower.includes("thank") || lower.includes("bye") || lower.includes("great")
@@ -102,34 +120,42 @@ function analyzeSpanishSpeakerSpeech(transcript: string, level: CEFRLevel) {
   };
 }
 
-export async function POST(request: Request) {
-  try {
-    const body = (await request.json()) as RoleplayRequest;
-    const userTurn = (body.userTurn ?? "").trim();
-    const level: CEFRLevel = body.level ?? "A2";
-    const track: SkillTrackId = body.track ?? "survival";
-    const systemPrompt = buildRoleplaySystemPrompt(level, track);
+export function evaluateWritingLocally(
+  draft: string,
+  level: CEFRLevel
+): WritingFeedback {
+  const clean = draft.trim();
+  const capped = clean.charAt(0).toUpperCase() + clean.slice(1);
+  const withDot =
+    capped.endsWith(".") || capped.endsWith("!") || capped.endsWith("?")
+      ? capped
+      : `${capped}.`;
 
-    if (!userTurn) {
-      return NextResponse.json(
-        { error: "No se recibió texto o transcripción de voz." },
-        { status: 400 }
-      );
-    }
+  const fixed = withDot
+    .replace(/\bi going to\b/gi, "I'm going to")
+    .replace(/\bhi manager\b/gi, "Hi [Name]")
+    .replace(/\bminutes after\b/gi, "minutes late")
+    .replace(/\bi have (\d+) years\b/gi, "I'm $1 years old")
+    .replace(/\bthanks for help\b/gi, "thanks for helping")
+    .replace(/\bchange our dinner for\b/gi, "move our dinner to")
+    .replace(/\bdidn't realized\b/gi, "didn't realize")
+    .replace(/\blooking forward to see\b/gi, "looking forward to seeing");
 
-    const analysis = analyzeSpanishSpeakerSpeech(userTurn, level);
-
-    return NextResponse.json({
-      mode: process.env.GEMINI_API_KEY ? "gemini_ready_fallback" : "live_local_coach",
-      systemPrompt,
-      heardText: userTurn,
-      score: analysis.score,
-      clarity: analysis.clarity,
-      reply: analysis.reply,
-      gentleFix: analysis.gentleFix,
-      naturalUpgrade: analysis.naturalUpgrade,
-    });
-  } catch {
-    return NextResponse.json({ error: "Invalid request payload" }, { status: 400 });
-  }
+  return {
+    correction: {
+      original: clean,
+      fixed,
+      diffs: [
+        {
+          removed: clean.length > 52 ? `${clean.slice(0, 52)}...` : clean,
+          added: fixed,
+          note: `Revisado para nivel ${level} detectando calcos frecuentes del español al inglés.`,
+        },
+      ],
+    },
+    casual: `Hey! Quick heads-up — ${fixed
+      .replace(/^hi[,!\s]*/i, "")
+      .replace(/\.$/, "")}. Talk soon!`,
+    professional: `Hello, I wanted to share a brief update: ${fixed} Please let me know if that works for you.`,
+  };
 }

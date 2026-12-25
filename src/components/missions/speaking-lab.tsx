@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { speakEnglish, stopSpeaking } from "@/lib/speech";
+import { evaluateSpeakingLocally } from "@/lib/ai/local-evaluator";
 import { CEFRLevel, SkillTrackId } from "@/types/englishflow";
 import { cn } from "@/lib/utils";
 
@@ -171,26 +172,9 @@ export function SpeakingLab({
     setEvaluating(true);
     setMicError(null);
     try {
-      const res = await fetch("/api/ai/roleplay", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          userTurn: clean,
-          tutorPrompt: activeTurn.tutorLine,
-          sampleReply: activeTurn.sampleReply,
-          level,
-          track,
-        }),
-      });
-      if (res.ok) {
-        const data = (await res.json()) as TurnFeedback;
-        setFeedbackByTurn((prev) => ({ ...prev, [turnIdx]: data }));
-        speakEnglish(data.reply, { rate: isBeginner ? 0.88 : 0.98 });
-      } else {
-        setMicError("Hubo un problema al evaluar tu respuesta. Intenta de nuevo.");
-      }
-    } catch {
-      setMicError("Error de conexión al evaluar tu respuesta.");
+      const data = evaluateSpeakingLocally(clean, level);
+      setFeedbackByTurn((prev) => ({ ...prev, [turnIdx]: data }));
+      speakEnglish(data.reply, { rate: isBeginner ? 0.88 : 0.98 });
     } finally {
       setEvaluating(false);
     }
