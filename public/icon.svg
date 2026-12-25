@@ -1,31 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <rect width="128" height="128" rx="28" fill="#070B12" />
-  <rect x="1.5" y="1.5" width="125" height="125" rx="26.5" stroke="url(#ef_ring)" stroke-opacity="0.35" stroke-width="2" />
-  <!-- Left Spine Wave of F -->
+  <rect width="128" height="128" rx="28" fill="#090710" />
+  <rect x="1.5" y="1.5" width="125" height="125" rx="26.5" stroke="url(#ef_ring)" stroke-opacity="0.4" stroke-width="2" />
   <path d="M 38 96 C 34 74, 42 52, 38 32" stroke="url(#ef_wave_main)" stroke-width="11" stroke-linecap="round" />
-  <!-- Top Wave Arm of F -->
   <path d="M 38 32 C 54 24, 68 40, 92 31" stroke="url(#ef_wave_main)" stroke-width="11" stroke-linecap="round" />
-  <!-- Middle Wave Arm of F -->
   <path d="M 39 62 C 52 55, 64 69, 79 61" stroke="url(#ef_wave_mid)" stroke-width="10.5" stroke-linecap="round" />
-  <!-- Subtle Flow Accent Ripple -->
-  <path d="M 56 91 C 62 87, 68 93, 74 89" stroke="url(#ef_wave_accent)" stroke-width="7.5" stroke-linecap="round" stroke-opacity="0.85" />
+  <path d="M 56 91 C 62 87, 68 93, 74 89" stroke="url(#ef_wave_accent)" stroke-width="7.5" stroke-linecap="round" stroke-opacity="0.9" />
   <defs>
     <linearGradient id="ef_ring" x1="12" y1="12" x2="116" y2="116" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#34D399" />
-      <stop offset="0.55" stop-color="#38BDF8" />
-      <stop offset="1" stop-color="#A78BFA" />
+      <stop stop-color="#A855F7" />
+      <stop offset="0.55" stop-color="#EC4899" />
+      <stop offset="1" stop-color="#FB7185" />
     </linearGradient>
     <linearGradient id="ef_wave_main" x1="34" y1="28" x2="94" y2="96" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#34D399" />
-      <stop offset="1" stop-color="#38BDF8" />
+      <stop stop-color="#A855F7" />
+      <stop offset="0.55" stop-color="#EC4899" />
+      <stop offset="1" stop-color="#FB7185" />
     </linearGradient>
     <linearGradient id="ef_wave_mid" x1="38" y1="56" x2="82" y2="66" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#10B981" />
-      <stop offset="1" stop-color="#60A5FA" />
+      <stop stop-color="#C084FC" />
+      <stop offset="1" stop-color="#F43F5E" />
     </linearGradient>
     <linearGradient id="ef_wave_accent" x1="56" y1="88" x2="76" y2="92" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#38BDF8" />
-      <stop offset="1" stop-color="#A78BFA" />
+      <stop stop-color="#EC4899" />
+      <stop offset="1" stop-color="#FB7185" />
     </linearGradient>
   </defs>
 </svg>

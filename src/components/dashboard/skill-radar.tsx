@@ -88,7 +88,7 @@ export function SkillRadar({ scores }: { scores: SkillRadarScores }) {
                   onMouseLeave={() => setActiveKey(null)}
                   className={`text-[10px] font-mono cursor-pointer transition-colors ${
                     isActive
-                      ? "fill-emerald-500 font-bold"
+                      ? "fill-fuchsia-400 font-bold"
                       : "fill-slate-500 dark:fill-slate-400"
                   }`}
                 >
@@ -105,8 +105,8 @@ export function SkillRadar({ scores }: { scores: SkillRadarScores }) {
             transition={{ duration: 0.45, ease: "easeOut" }}
             style={{ transformOrigin: `${cx}px ${cy}px` }}
             points={polygonPoints}
-            fill="rgba(16, 185, 129, 0.20)"
-            stroke="#10B981"
+            fill="rgba(236, 72, 153, 0.22)"
+            stroke="#EC4899"
             strokeWidth="2"
           />
 
@@ -122,8 +122,8 @@ export function SkillRadar({ scores }: { scores: SkillRadarScores }) {
                 cx={pt.x}
                 cy={pt.y}
                 r={activeKey === pt.key ? 5.5 : 3.8}
-                fill="#10B981"
-                stroke="#09090B"
+                fill="#EC4899"
+                stroke="#090710"
                 strokeWidth="1.5"
               />
             </g>
@@ -132,8 +132,8 @@ export function SkillRadar({ scores }: { scores: SkillRadarScores }) {
 
         {/* Active skill readout pill (kept clear of low-score polygons) */}
         <div className="pointer-events-none absolute -top-1 right-0">
-          <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-right">
-            <span className="font-mono text-xs font-bold text-emerald-500">
+          <div className="rounded-lg border border-fuchsia-400/35 bg-fuchsia-500/15 px-2 py-0.5 text-right">
+            <span className="font-mono text-xs font-bold text-fuchsia-400">
               {activeKey ? scores[activeKey] : average}
             </span>
             <span className="ml-1 text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400">

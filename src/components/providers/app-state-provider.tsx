@@ -14,6 +14,7 @@ import {
   CEFRLevel,
   CalendarSession,
   MissionId,
+  SkillKey,
   SkillTrackId,
   SrsCard,
   ThemePaletteId,
@@ -43,6 +44,7 @@ interface AppStateContextValue {
   setTrack: (track: SkillTrackId) => void;
   toggleExpressMode: (enabled: boolean) => void;
   completeMission: (missionId: MissionId) => { xpGained: number; alreadyDone: boolean };
+  recordSwipeMastery: (skill: SkillKey, xpEarned: number) => void;
   useStreakShield: () => boolean;
   recordQuizResult: (scorePct: number, xpEarned: number) => void;
   triggerEmote: (burst: Omit<EmoteBurst, "id">) => void;
@@ -96,7 +98,11 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     );
   }, [store]);
 
-  const palette: ThemePaletteId = activeProfile.themePalette ?? "aurora";
+  const palette: ThemePaletteId =
+    activeProfile.themePalette &&
+    ["pulse", "ruby", "violet", "sunset", "ocean"].includes(activeProfile.themePalette)
+      ? activeProfile.themePalette
+      : "pulse";
 
   useEffect(() => {
     if (typeof document !== "undefined") {
@@ -223,6 +229,18 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     });
 
     return { xpGained: xpGain, alreadyDone: false };
+  };
+
+  const recordSwipeMastery = (skill: SkillKey, xpEarned: number) => {
+    updateActiveProfile((curr) => ({
+      ...curr,
+      totalXp: curr.totalXp + xpEarned,
+      totalMissionsEver: (curr.totalMissionsEver ?? 0) + 1,
+      skills: {
+        ...curr.skills,
+        [skill]: Math.min(100, curr.skills[skill] + 2),
+      },
+    }));
   };
 
   const useStreakShield = (): boolean => {
@@ -359,6 +377,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setTrack,
         toggleExpressMode,
         completeMission,
+        recordSwipeMastery,
         useStreakShield,
         recordQuizResult,
         triggerEmote,

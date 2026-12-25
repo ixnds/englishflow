@@ -55,7 +55,7 @@ export function AccountHub() {
             <Badge>Aprende inglés a tu ritmo · A0 a C2</Badge>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
               Bienvenido a{" "}
-              <span className="bg-gradient-to-r from-emerald-400 to-sky-400 bg-clip-text text-transparent">
+              <span className="ef-gradient-text">
                 EnglishFlow
               </span>
             </h1>
@@ -72,7 +72,7 @@ export function AccountHub() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-sm font-semibold">
-                <Users className="h-4 w-4 text-emerald-500" />
+                <Users className="h-4 w-4 text-fuchsia-400" />
                 <span>¿Quién va a practicar hoy?</span>
               </div>
               <Button
@@ -91,7 +91,7 @@ export function AccountHub() {
                   key={p.id}
                   type="button"
                   onClick={() => selectAccount(p.id)}
-                  className="group text-left rounded-2xl border border-slate-200 dark:border-[#1F2937] bg-white dark:bg-[#111827] p-5 hover:border-emerald-500/70 hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm"
+                  className="group text-left rounded-3xl liquid-glass p-5 hover:border-fuchsia-400/60 hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3.5 min-w-0">
@@ -102,11 +102,11 @@ export function AccountHub() {
                         {p.avatarEmoji}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-base font-bold truncate group-hover:text-emerald-500 transition-colors">
+                        <p className="text-base font-bold truncate group-hover:text-fuchsia-400 transition-colors">
                           {p.name || "Mi Perfil"}
                         </p>
                         <div className="flex items-center gap-2 mt-0.5 text-xs font-mono text-slate-500 dark:text-slate-400">
-                          <span className="text-emerald-500 font-semibold">
+                          <span className="text-fuchsia-400 font-semibold">
                             Nivel {p.level}
                           </span>
                           <span>·</span>
@@ -119,7 +119,7 @@ export function AccountHub() {
                         </div>
                       </div>
                     </div>
-                    <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-all shrink-0" />
+                    <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-fuchsia-400 group-hover:translate-x-0.5 transition-all shrink-0" />
                   </div>
                 </button>
               ))}
@@ -129,18 +129,18 @@ export function AccountHub() {
 
         {/* Create New Profile Card */}
         {showCreate && (
-          <Card className="border-emerald-500/30 shadow-lg">
+          <Card className="border-fuchsia-400/30 shadow-lg">
             <CardContent className="p-6 sm:p-7 space-y-5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <UserPlus className="h-5 w-5 text-emerald-500" />
+                  <UserPlus className="h-5 w-5 text-fuchsia-400" />
                   <h2 className="text-lg font-bold">Crea tu perfil personal</h2>
                 </div>
                 {profiles.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setShowCreate(false)}
-                    className="text-xs font-medium text-slate-500 hover:text-emerald-500 cursor-pointer"
+                    className="text-xs font-medium text-slate-500 hover:text-fuchsia-400 cursor-pointer"
                   >
                     Ver perfiles guardados ({profiles.length})
                   </button>
@@ -165,8 +165,8 @@ export function AccountHub() {
                           className={cn(
                             "h-12 rounded-xl border text-2xl flex items-center justify-center transition-all cursor-pointer",
                             active
-                              ? "border-emerald-500 scale-105 shadow-[0_0_20px_rgba(16,185,129,0.2)]"
-                              : "border-slate-200 dark:border-[#1F2937] bg-slate-50 dark:bg-[#09090B] hover:border-slate-400"
+                              ? "border-fuchsia-400 scale-105 shadow-[0_0_20px_rgba(236,72,153,0.28)]"
+                              : "border-white/10 bg-white/5 hover:border-white/25"
                           )}
                           style={
                             active
@@ -198,7 +198,7 @@ export function AccountHub() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Ej. Sofía, Alex, Tomás..."
-                      className="w-full h-12 rounded-xl border border-slate-300 dark:border-[#1F2937] bg-slate-50 dark:bg-[#09090B] px-4 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/60"
+                      className="w-full h-12 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-black/30 px-4 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-400/60"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -214,7 +214,7 @@ export function AccountHub() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="tu@correo.com"
-                      className="w-full h-12 rounded-xl border border-slate-300 dark:border-[#1F2937] bg-slate-50 dark:bg-[#09090B] px-4 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/60"
+                      className="w-full h-12 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-black/30 px-4 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-400/60"
                     />
                   </div>
                 </div>

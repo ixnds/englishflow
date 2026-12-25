@@ -24,6 +24,7 @@ import {
   computeAchievements,
 } from "@/lib/mock-data";
 import { THEME_PALETTES } from "@/lib/palettes";
+import { SkillRadar } from "@/components/dashboard/skill-radar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -169,41 +170,59 @@ export default function ProfilePage() {
           </CardContent>
         </Card>
 
-        {/* Achievements Section */}
-        <Card>
-          <CardHeader className="pb-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Award className="h-4 w-4 text-amber-400" />
-                <CardTitle className="text-sm">Tus Medallas de Motivación</CardTitle>
+        {/* Achievements & 5-Skill Radar Row */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <Card className="md:col-span-5">
+            <CardHeader className="pb-2">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-sm">Tus 5 Habilidades</CardTitle>
+                <Badge>{profile.level}</Badge>
               </div>
-              <Badge variant="amber">
-                {unlockedCount}/{achievements.length} desbloqueadas
-              </Badge>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-              {achievements.map((b) => (
-                <div
-                  key={b.id}
-                  className={cn(
-                    "rounded-2xl border p-3.5 text-center space-y-1.5 transition-all",
-                    b.unlocked
-                      ? "border-emerald-500/40 bg-emerald-500/[0.07]"
-                      : "border-slate-200 dark:border-[#1F2937] bg-slate-50/70 dark:bg-[#09090B]/60 opacity-55"
-                  )}
-                >
-                  <div className="text-2xl">{b.emoji}</div>
-                  <p className="text-xs font-bold">{b.title}</p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
-                    {b.description}
-                  </p>
+            </CardHeader>
+            <CardContent>
+              <SkillRadar scores={profile.skills} />
+            </CardContent>
+          </Card>
+
+          <Card className="md:col-span-7 flex flex-col justify-between">
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Award className="h-4 w-4 text-amber-400" />
+                  <CardTitle className="text-sm">Tus Medallas de Motivación</CardTitle>
                 </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+                <Badge variant="amber">
+                  {unlockedCount}/{achievements.length} desbloqueadas
+                </Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                {achievements.map((b) => (
+                  <div
+                    key={b.id}
+                    className={cn(
+                      "rounded-2xl border p-3 text-center space-y-1 transition-all",
+                      b.unlocked
+                        ? "border-fuchsia-400/40 bg-fuchsia-500/12"
+                        : "border-white/10 bg-white/[0.03] opacity-50"
+                    )}
+                  >
+                    <div className="text-2xl">{b.emoji}</div>
+                    <p className="text-[11px] font-bold leading-tight">{b.title}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-white/10">
+                <Link href="/schedule">
+                  <Button variant="outline" size="sm">
+                    Configurar recordatorios (.ics / avisos) →
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
 
         {/* Edit Account & Preferences */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

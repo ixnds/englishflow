@@ -13,7 +13,7 @@ export type SkillKey =
 
 export type ReminderChannel = "app_push" | "email" | "ics_manual" | "none";
 
-export type ThemePaletteId = "aurora" | "sunset" | "ocean" | "lavender" | "matcha";
+export type ThemePaletteId = "pulse" | "ruby" | "violet" | "sunset" | "ocean";
 
 export interface SkillTrack {
   id: SkillTrackId;

@@ -30,8 +30,8 @@ export const viewport: Viewport = {
   maximumScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#090710" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f2f9" },
   ],
 };
 
@@ -50,7 +50,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-[#f8fafc] text-[#09090b] dark:bg-[#09090B] dark:text-slate-50 antialiased selection:bg-emerald-500/30">
+      <body className="min-h-screen bg-[#f6f2f9] text-[#120b1f] dark:bg-[#090710] dark:text-slate-50 antialiased selection:bg-fuchsia-500/30">
         <AppStateProvider>{children}</AppStateProvider>
       </body>
     </html>

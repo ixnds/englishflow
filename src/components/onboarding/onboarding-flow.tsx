@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -42,16 +42,16 @@ import {
 import { cn } from "@/lib/utils";
 
 const TIME_SLOTS = [
-  { id: "morning" as const, label: "Mañana", emoji: "🌅", time: "07:30", hint: "Empieza el día enfocado" },
-  { id: "midday" as const, label: "Mediodía", emoji: "☀️", time: "13:00", hint: "Pausa corta al almuerzo" },
-  { id: "evening" as const, label: "Tarde", emoji: "🌇", time: "19:30", hint: "Tu momento tranquilo" },
-  { id: "night" as const, label: "Noche", emoji: "🌙", time: "21:30", hint: "Cierre relajado sin prisas" },
+  { id: "morning" as const, label: "MaÃ±ana", emoji: "ðŸŒ…", time: "07:30", hint: "Empieza el dÃ­a enfocado" },
+  { id: "midday" as const, label: "MediodÃ­a", emoji: "â˜€ï¸", time: "13:00", hint: "Pausa corta al almuerzo" },
+  { id: "evening" as const, label: "Tarde", emoji: "ðŸŒ‡", time: "19:30", hint: "Tu momento tranquilo" },
+  { id: "night" as const, label: "Noche", emoji: "ðŸŒ™", time: "21:30", hint: "Cierre relajado sin prisas" },
 ];
 
 const DAILY_PACES: { min: 15 | 30 | 60; title: string; tag: string; desc: string }[] = [
-  { min: 15, title: "Suave · 15 min", tag: "Ideal para empezar", desc: "Hábito ligero pero constante cada día." },
-  { min: 30, title: "Equilibrado · 30 min", tag: "Recomendado", desc: "Avance sólido y sostenible sin cansancio." },
-  { min: 60, title: "Intensivo · 60 min", tag: "A0 → B2 en 120d", desc: "Las 5 misiones completas para máximo progreso." },
+  { min: 15, title: "Suave Â· 15 min", tag: "Ideal para empezar", desc: "HÃ¡bito ligero pero constante cada dÃ­a." },
+  { min: 30, title: "Equilibrado Â· 30 min", tag: "Recomendado", desc: "Avance sÃ³lido y sostenible sin cansancio." },
+  { min: 60, title: "Intensivo Â· 60 min", tag: "A0 â†’ B2 en 120d", desc: "Las 5 misiones completas para mÃ¡ximo progreso." },
 ];
 
 export function OnboardingFlow() {
@@ -143,7 +143,7 @@ export function OnboardingFlow() {
       <header className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <div
-            className="h-10 w-10 rounded-xl flex items-center justify-center text-xl border border-emerald-500/30"
+            className="h-10 w-10 rounded-xl flex items-center justify-center text-xl border border-fuchsia-500/30"
             style={{ backgroundColor: `${profile.avatarColor}22` }}
           >
             {profile.avatarEmoji}
@@ -155,7 +155,7 @@ export function OnboardingFlow() {
             <button
               type="button"
               onClick={signOutToSwitcher}
-              className="text-[11px] text-slate-500 hover:text-emerald-500 cursor-pointer"
+              className="text-[11px] text-slate-500 hover:text-fuchsia-500 cursor-pointer"
             >
               Cambiar de perfil
             </button>
@@ -169,9 +169,9 @@ export function OnboardingFlow() {
               className={cn(
                 "h-2 rounded-full transition-all duration-300",
                 step === n
-                  ? "w-8 bg-emerald-500"
+                  ? "w-8 bg-fuchsia-500"
                   : step > n
-                    ? "w-2.5 bg-emerald-500/60"
+                    ? "w-2.5 bg-fuchsia-500/60"
                     : "w-2 bg-slate-300 dark:bg-slate-800"
               )}
             />
@@ -195,12 +195,12 @@ export function OnboardingFlow() {
               className="space-y-6"
             >
               <div className="space-y-2">
-                <Badge>Paso 1 de 3 · Evaluación precisa para hispanohablantes</Badge>
+                <Badge>Paso 1 de 3 Â· EvaluaciÃ³n precisa para hispanohablantes</Badge>
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                  ¡Hola, {profile.name}! Conozcamos tu punto de partida real
+                  Â¡Hola, {profile.name}! Conozcamos tu punto de partida real
                 </h1>
                 <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-                  Evaluamos tus 5 habilidades (incluyendo oído real y errores comunes del español) para enfocarnos en tus puntos débiles y potenciar tus fortalezas.
+                  Evaluamos tus 5 habilidades (incluyendo oÃ­do real y errores comunes del espaÃ±ol) para enfocarnos en tus puntos dÃ©biles y potenciar tus fortalezas.
                 </p>
               </div>
 
@@ -213,21 +213,21 @@ export function OnboardingFlow() {
                       className={cn(
                         "text-left rounded-2xl border p-5 transition-all cursor-pointer",
                         entryMode === "zero"
-                          ? "border-emerald-500 bg-emerald-500/[0.08] shadow-[0_0_30px_rgba(16,185,129,0.1)]"
+                          ? "border-fuchsia-500 bg-fuchsia-500/[0.08] shadow-[0_0_30px_rgba(236,72,153,0.1)]"
                           : "border-slate-200 dark:border-[#1F2937] bg-white dark:bg-[#111827] hover:border-slate-400"
                       )}
                     >
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-2xl">🌱</span>
+                        <span className="text-2xl">ðŸŒ±</span>
                         {entryMode === "zero" && (
-                          <CheckCircle2 className="h-5 w-5 text-emerald-500" />
+                          <CheckCircle2 className="h-5 w-5 text-fuchsia-500" />
                         )}
                       </div>
                       <h2 className="text-base font-bold mb-1.5">
                         Empiezo desde cero absoluto (A0)
                       </h2>
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Sin examen ni presión. Arrancamos con pronunciación base, frases cotidianas y explicación clara en español.
+                        Sin examen ni presiÃ³n. Arrancamos con pronunciaciÃ³n base, frases cotidianas y explicaciÃ³n clara en espaÃ±ol.
                       </p>
                     </button>
 
@@ -244,20 +244,20 @@ export function OnboardingFlow() {
                       className={cn(
                         "text-left rounded-2xl border p-5 transition-all cursor-pointer",
                         entryMode === "placement"
-                          ? "border-emerald-500 bg-emerald-500/[0.08] shadow-[0_0_30px_rgba(16,185,129,0.1)]"
+                          ? "border-fuchsia-500 bg-fuchsia-500/[0.08] shadow-[0_0_30px_rgba(236,72,153,0.1)]"
                           : "border-slate-200 dark:border-[#1F2937] bg-white dark:bg-[#111827] hover:border-slate-400"
                       )}
                     >
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-2xl">🎯</span>
+                        <span className="text-2xl">ðŸŽ¯</span>
                         <Badge variant={diagnostic ? "default" : "sky"}>
                           {diagnostic
                             ? `Nivel ${diagnostic.overallLevel} (${diagnostic.accuracyPct}%)`
-                            : "10 preguntas · 2 min"}
+                            : "10 preguntas Â· 2 min"}
                         </Badge>
                       </div>
                       <h2 className="text-base font-bold mb-1.5">
-                        Diagnóstico preciso de 5 habilidades
+                        DiagnÃ³stico preciso de 5 habilidades
                       </h2>
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                         Mide tu escucha con audio real, vocabulario, falsos amigos, estructuras y tono natural (A0 a C1).
@@ -270,9 +270,9 @@ export function OnboardingFlow() {
                             setQuizIdx(0);
                             setQuizOpen(true);
                           }}
-                          className="mt-3 inline-block text-xs font-semibold text-emerald-500 hover:underline"
+                          className="mt-3 inline-block text-xs font-semibold text-fuchsia-500 hover:underline"
                         >
-                          Repetir diagnóstico →
+                          Repetir diagnÃ³stico â†’
                         </span>
                       )}
                     </button>
@@ -284,18 +284,18 @@ export function OnboardingFlow() {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                     >
-                      <Card className="border-emerald-500/40 bg-emerald-500/[0.03]">
+                      <Card className="border-fuchsia-500/40 bg-fuchsia-500/[0.03]">
                         <CardContent className="p-5 space-y-4">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                              <p className="text-xs font-mono font-bold text-emerald-500">
-                                RESULTADO DE TU DIAGNÓSTICO
+                              <p className="text-xs font-mono font-bold text-fuchsia-500">
+                                RESULTADO DE TU DIAGNÃ“STICO
                               </p>
                               <h3 className="text-lg font-extrabold">
-                                Nivel calibrado: {diagnostic.overallLevel} ({diagnostic.accuracyPct}% de precisión)
+                                Nivel calibrado: {diagnostic.overallLevel} ({diagnostic.accuracyPct}% de precisiÃ³n)
                               </h3>
                             </div>
-                            <Badge>Plan {diagnostic.recommendedDailyMin}m/día sugerido</Badge>
+                            <Badge>Plan {diagnostic.recommendedDailyMin}m/dÃ­a sugerido</Badge>
                           </div>
 
                           {/* 5-Skill breakdown bars */}
@@ -318,7 +318,7 @@ export function OnboardingFlow() {
                                   </div>
                                   <Progress
                                     value={diagnostic.skillScores[sk]}
-                                    indicatorClassName={isWeak ? "bg-amber-400" : "bg-emerald-500"}
+                                    indicatorClassName={isWeak ? "bg-amber-400" : "bg-fuchsia-500"}
                                   />
                                 </div>
                               );
@@ -334,18 +334,18 @@ export function OnboardingFlow() {
                               <p className="text-slate-700 dark:text-slate-200 font-medium">
                                 {diagnostic.weakestSkills
                                   .map((s) => SKILL_LABELS_ES[s].name)
-                                  .join(" · ")}
+                                  .join(" Â· ")}
                               </p>
                             </div>
-                            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 space-y-1">
-                              <p className="font-bold text-emerald-400 flex items-center gap-1.5">
+                            <div className="rounded-xl border border-fuchsia-500/30 bg-fuchsia-500/10 p-3 space-y-1">
+                              <p className="font-bold text-fuchsia-400 flex items-center gap-1.5">
                                 <TrendingUp className="h-3.5 w-3.5" />
                                 Tus fortalezas actuales
                               </p>
                               <p className="text-slate-700 dark:text-slate-200 font-medium">
                                 {diagnostic.strongestSkills
                                   .map((s) => SKILL_LABELS_ES[s].name)
-                                  .join(" · ")}
+                                  .join(" Â· ")}
                               </p>
                             </div>
                           </div>
@@ -356,7 +356,7 @@ export function OnboardingFlow() {
                             </p>
                             <ul className="space-y-1 text-xs text-slate-600 dark:text-slate-300">
                               {diagnostic.spanishSpeakerInsights.map((tip, i) => (
-                                <li key={i}>• {tip}</li>
+                                <li key={i}>â€¢ {tip}</li>
                               ))}
                             </ul>
                           </div>
@@ -366,13 +366,13 @@ export function OnboardingFlow() {
                   )}
                 </div>
               ) : (
-                <Card className="overflow-hidden border-emerald-500/30">
+                <Card className="overflow-hidden border-fuchsia-500/30">
                   <CardContent className="p-6 space-y-5">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
                         <Badge variant="sky">{currentQuestion.categoryLabel}</Badge>
                         <div className="flex items-center gap-3">
-                          <span className="text-xs font-mono text-emerald-500 font-semibold">
+                          <span className="text-xs font-mono text-fuchsia-500 font-semibold">
                             {quizIdx + 1} / {DIAGNOSTIC_QUESTIONS.length}
                           </span>
                           <button
@@ -402,7 +402,7 @@ export function OnboardingFlow() {
                           <div className="flex items-center gap-2.5">
                             <Volume2 className="h-5 w-5 text-sky-400" />
                             <span className="text-xs sm:text-sm font-medium">
-                              Audio de comprensión real (sin subtítulos)
+                              Audio de comprensiÃ³n real (sin subtÃ­tulos)
                             </span>
                           </div>
                           <div className="flex gap-2">
@@ -426,7 +426,7 @@ export function OnboardingFlow() {
                                 speakEnglish(currentQuestion.audioText!, { rate: 0.78 })
                               }
                             >
-                              Más despacio
+                              MÃ¡s despacio
                             </Button>
                           </div>
                         </div>
@@ -439,7 +439,7 @@ export function OnboardingFlow() {
                           key={opt.value}
                           type="button"
                           onClick={() => handleSelectAnswer(currentQuestion.id, opt.value)}
-                          className="w-full min-h-[48px] text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-[#1F2937] bg-slate-50 dark:bg-slate-900/60 hover:border-emerald-500 hover:bg-emerald-500/10 transition-colors text-sm font-medium cursor-pointer"
+                          className="w-full min-h-[48px] text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-[#1F2937] bg-slate-50 dark:bg-slate-900/60 hover:border-fuchsia-500 hover:bg-fuchsia-500/10 transition-colors text-sm font-medium cursor-pointer"
                         >
                           {opt.label}
                         </button>
@@ -461,12 +461,12 @@ export function OnboardingFlow() {
               className="space-y-6"
             >
               <div className="space-y-2">
-                <Badge variant="sky">Paso 2 de 3 · Disciplina real (sin apps externas obligatorias)</Badge>
+                <Badge variant="sky">Paso 2 de 3 Â· Disciplina real (sin apps externas obligatorias)</Badge>
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                  Elige un ritmo que sí puedas cumplir cada día
+                  Elige un ritmo que sÃ­ puedas cumplir cada dÃ­a
                 </h1>
                 <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-                  No necesitas conectar Google Calendar ni nada externo. EnglishFlow cuida tu hábito con recordatorios propios y 2 escudos de racha semanales.
+                  No necesitas conectar Google Calendar ni nada externo. EnglishFlow cuida tu hÃ¡bito con recordatorios propios y 2 escudos de racha semanales.
                 </p>
               </div>
 
@@ -482,7 +482,7 @@ export function OnboardingFlow() {
                       className={cn(
                         "rounded-2xl border p-4 text-left transition-all cursor-pointer space-y-1.5",
                         active
-                          ? "border-emerald-500 bg-emerald-500/[0.08]"
+                          ? "border-fuchsia-500 bg-fuchsia-500/[0.08]"
                           : "border-slate-200 dark:border-[#1F2937] bg-white dark:bg-[#111827] hover:border-slate-400"
                       )}
                     >
@@ -509,13 +509,13 @@ export function OnboardingFlow() {
                       className={cn(
                         "rounded-2xl border p-3.5 text-left transition-all cursor-pointer",
                         active
-                          ? "border-emerald-500 bg-emerald-500/[0.08]"
+                          ? "border-fuchsia-500 bg-fuchsia-500/[0.08]"
                           : "border-slate-200 dark:border-[#1F2937] bg-white dark:bg-[#111827] hover:border-slate-400"
                       )}
                     >
                       <div className="flex items-center justify-between mb-1.5">
                         <span className="text-lg">{slot.emoji}</span>
-                        <span className="font-mono text-xs font-semibold text-emerald-500">
+                        <span className="font-mono text-xs font-semibold text-fuchsia-500">
                           {slot.time}
                         </span>
                       </div>
@@ -528,14 +528,14 @@ export function OnboardingFlow() {
                 })}
               </div>
 
-              {/* Native Reminder Controls — NO OAuth required */}
+              {/* Native Reminder Controls â€” NO OAuth required */}
               <Card>
                 <CardContent className="p-5 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="space-y-0.5">
                       <p className="text-sm font-bold flex items-center gap-2">
-                        <Bell className="h-4 w-4 text-emerald-500" />
-                        ¿Cómo prefieres que te avisemos? (100% opcional)
+                        <Bell className="h-4 w-4 text-fuchsia-500" />
+                        Â¿CÃ³mo prefieres que te avisemos? (100% opcional)
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
                         Funciona directo en tu celular o PC sin enlazar cuentas de terceros.
@@ -561,7 +561,7 @@ export function OnboardingFlow() {
                       onClick={handleActivatePush}
                     >
                       <Bell className="h-3.5 w-3.5" />
-                      Notificación de la app
+                      NotificaciÃ³n de la app
                     </Button>
                     <Button
                       type="button"
@@ -570,7 +570,7 @@ export function OnboardingFlow() {
                       onClick={handleDownloadICS}
                     >
                       <Download className="h-3.5 w-3.5" />
-                      {icsDownloaded ? "Calendario .ics descargado ✓" : "Descargar .ics (Apple/Google/Outlook)"}
+                      {icsDownloaded ? "Calendario .ics descargado âœ“" : "Descargar .ics (Apple/Google/Outlook)"}
                     </Button>
                     <Button
                       type="button"
@@ -583,13 +583,13 @@ export function OnboardingFlow() {
                   </div>
 
                   {notifStatus && (
-                    <p className="text-xs text-emerald-500 font-medium">{notifStatus}</p>
+                    <p className="text-xs text-fuchsia-500 font-medium">{notifStatus}</p>
                   )}
 
                   <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200 dark:border-[#1F2937]">
                     <ShieldCheck className="h-4 w-4 text-sky-400 shrink-0" />
                     <span>
-                      Incluyes <strong>2 Escudos de Racha</strong> por semana para días complicados + Modo Express (10m).
+                      Incluyes <strong>2 Escudos de Racha</strong> por semana para dÃ­as complicados + Modo Express (10m).
                     </span>
                   </div>
                 </CardContent>
@@ -607,12 +607,12 @@ export function OnboardingFlow() {
               className="space-y-6"
             >
               <div className="space-y-2">
-                <Badge variant="indigo">Paso 3 de 3 · Contexto de práctica</Badge>
+                <Badge variant="indigo">Paso 3 de 3 Â· Contexto de prÃ¡ctica</Badge>
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                  ¿En qué situaciones quieres usar tu inglés primero?
+                  Â¿En quÃ© situaciones quieres usar tu inglÃ©s primero?
                 </h1>
                 <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-                  Todas las rutas te llevan a fluidez completa (A0–C2); esto solo personaliza los ejemplos con los que arrancas hoy.
+                  Todas las rutas te llevan a fluidez completa (A0â€“C2); esto solo personaliza los ejemplos con los que arrancas hoy.
                 </p>
               </div>
 
@@ -627,7 +627,7 @@ export function OnboardingFlow() {
                       className={cn(
                         "w-full text-left rounded-2xl border p-5 transition-all cursor-pointer",
                         active
-                          ? "border-emerald-500 bg-emerald-500/[0.08] shadow-[0_0_30px_rgba(16,185,129,0.1)]"
+                          ? "border-fuchsia-500 bg-fuchsia-500/[0.08] shadow-[0_0_30px_rgba(236,72,153,0.1)]"
                           : "border-slate-200 dark:border-[#1F2937] bg-white dark:bg-[#111827] hover:border-slate-400"
                       )}
                     >
@@ -642,7 +642,7 @@ export function OnboardingFlow() {
                           </p>
                         </div>
                         {active && (
-                          <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="h-5 w-5 text-fuchsia-500 shrink-0 mt-0.5" />
                         )}
                       </div>
                       <div className="flex flex-wrap gap-2 mt-3.5">
@@ -673,12 +673,12 @@ export function OnboardingFlow() {
               onClick={() => setStep((s) => (s === 3 ? 2 : 1))}
             >
               <ArrowLeft className="h-4 w-4" />
-              Atrás
+              AtrÃ¡s
             </Button>
           ) : (
             <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
               <Zap className="h-3.5 w-3.5 text-amber-400" />
-              <span>100% gratis · Sin cuentas externas obligatorias</span>
+              <span>100% gratis Â· Sin cuentas externas obligatorias</span>
             </div>
           )}
         </div>
@@ -694,7 +694,7 @@ export function OnboardingFlow() {
         ) : (
           <Button size="lg" onClick={handleFinish}>
             <Sparkles className="h-4 w-4" />
-            ¡Ver mi Plan Personalizado!
+            Â¡Ver mi Plan Personalizado!
           </Button>
         )}
       </footer>

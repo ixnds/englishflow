@@ -91,7 +91,7 @@ export default function VerbsLabPage() {
               className={cn(
                 "px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5",
                 tab === "guide"
-                  ? "bg-emerald-500 text-zinc-950 shadow-sm"
+                  ? "ef-gradient-bg text-white shadow-sm"
                   : "text-slate-600 dark:text-slate-300 hover:text-white"
               )}
             >
@@ -104,7 +104,7 @@ export default function VerbsLabPage() {
               className={cn(
                 "px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5",
                 tab === "quiz"
-                  ? "bg-emerald-500 text-zinc-950 shadow-sm"
+                  ? "ef-gradient-bg text-white shadow-sm"
                   : "text-slate-600 dark:text-slate-300 hover:text-white"
               )}
             >

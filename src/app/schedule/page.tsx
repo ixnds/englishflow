@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -35,8 +35,8 @@ export default function SchedulePage() {
   const handleEnablePush = async () => {
     const res = await requestAppNotifications();
     updateProfile({ reminderChannel: "app_push" });
-    if (res === "granted") setNotifMsg("¡Listo! Notificaciones de EnglishFlow activadas.");
-    else if (res === "denied") setNotifMsg("El navegador bloqueó notificaciones — puedes usar el archivo .ics universal abajo.");
+    if (res === "granted") setNotifMsg("Â¡Listo! Notificaciones de EnglishFlow activadas.");
+    else if (res === "denied") setNotifMsg("El navegador bloqueÃ³ notificaciones â€” puedes usar el archivo .ics universal abajo.");
     else setNotifMsg("Recordatorio interno activado dentro de la app.");
   };
 
@@ -81,19 +81,19 @@ export default function SchedulePage() {
         </div>
 
         <div className="space-y-1">
-          <p className="text-xs font-mono uppercase tracking-wider text-emerald-500 font-semibold">
-            Disciplina Propia · Sin cuentas externas obligatorias
+          <p className="text-xs font-mono uppercase tracking-wider text-fuchsia-500 font-semibold">
+            Disciplina Propia Â· Sin cuentas externas obligatorias
           </p>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Tu Hábito y Recordatorios
+            Tu HÃ¡bito y Recordatorios
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Elige tu meta diaria realista y cómo quieres que EnglishFlow te acompañe cada día.
+            Elige tu meta diaria realista y cÃ³mo quieres que EnglishFlow te acompaÃ±e cada dÃ­a.
           </p>
         </div>
 
         {/* Native Reminder & Daily Goal Config */}
-        <Card className="border-emerald-500/30">
+        <Card className="border-fuchsia-500/30">
           <CardHeader className="pb-3">
             <CardTitle className="text-base">1. Tu Meta y Recordatorio Nativo</CardTitle>
           </CardHeader>
@@ -101,7 +101,7 @@ export default function SchedulePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                  Meta diaria cómoda
+                  Meta diaria cÃ³moda
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {GOAL_OPTIONS.map((min) => (
@@ -112,8 +112,8 @@ export default function SchedulePage() {
                       className={cn(
                         "h-11 rounded-xl border font-mono text-sm font-bold transition-colors cursor-pointer",
                         profile.dailyGoalMin === min
-                          ? "border-emerald-500 bg-emerald-500 text-zinc-950"
-                          : "border-slate-200 dark:border-[#1F2937] bg-slate-50 dark:bg-[#09090B] hover:border-emerald-500/50"
+                          ? "border-fuchsia-500 bg-fuchsia-500 text-zinc-950"
+                          : "border-slate-200 dark:border-[#1F2937] bg-slate-50 dark:bg-[#09090B] hover:border-fuchsia-500/50"
                       )}
                     >
                       {min} min
@@ -127,7 +127,7 @@ export default function SchedulePage() {
                   htmlFor="daily-time"
                   className="text-xs font-semibold text-slate-500 dark:text-slate-400"
                 >
-                  Hora ideal de práctica
+                  Hora ideal de prÃ¡ctica
                 </label>
                 <input
                   id="daily-time"
@@ -147,13 +147,13 @@ export default function SchedulePage() {
               <Button variant="secondary" onClick={handleDownloadICS}>
                 <Download className="h-4 w-4" />
                 {icsDone
-                  ? "Recordatorio .ics descargado ✓"
+                  ? "Recordatorio .ics descargado âœ“"
                   : "Descargar evento diario (.ics universal)"}
               </Button>
             </div>
 
             {notifMsg && (
-              <p className="text-xs font-medium text-emerald-500">{notifMsg}</p>
+              <p className="text-xs font-medium text-fuchsia-500">{notifMsg}</p>
             )}
           </CardContent>
         </Card>
@@ -171,10 +171,10 @@ export default function SchedulePage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge>{s.dayLabel}</Badge>
                       <span className="font-mono text-sm font-bold">
-                        {s.startTime} – {s.endTime}
+                        {s.startTime} â€“ {s.endTime}
                       </span>
                       <span className="text-xs text-slate-500 dark:text-slate-400">
-                        · {s.title}
+                        Â· {s.title}
                       </span>
                     </div>
                   </div>
@@ -197,12 +197,12 @@ export default function SchedulePage() {
               <div className="flex items-center gap-2">
                 <CalendarCheck2 className="h-4 w-4 text-sky-400" />
                 <h3 className="text-sm font-bold">
-                  Integración avanzada: Google Calendar
+                  IntegraciÃ³n avanzada: Google Calendar
                 </h3>
                 <Badge variant="muted">100% Opcional</Badge>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Solo si deseas que EnglishFlow busque huecos libres automáticamente en tu Google Calendar. Nunca es obligatorio para usar la app.
+                Solo si deseas que EnglishFlow busque huecos libres automÃ¡ticamente en tu Google Calendar. Nunca es obligatorio para usar la app.
               </p>
             </div>
 
@@ -220,7 +220,7 @@ export default function SchedulePage() {
                 </>
               ) : profile.calendarConnected ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-500" />
+                  <Check className="h-3.5 w-3.5 text-fuchsia-500" />
                   Conectado (Opcional)
                 </>
               ) : (

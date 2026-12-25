@@ -8,64 +8,64 @@
 }
 
 :root,
-[data-palette="aurora"] {
-  --ef-bg: #eef3f8;
-  --ef-surface: rgba(255, 255, 255, 0.74);
-  --ef-surface-elevated: rgba(255, 255, 255, 0.9);
-  --ef-border: rgba(148, 163, 184, 0.28);
-  --ef-text: #0f172a;
-  --ef-muted: #475569;
-  --ef-accent-1: #34d399;
-  --ef-accent-2: #38bdf8;
-  --ef-accent-3: #a78bfa;
-  --ef-glow-1: rgba(52, 211, 153, 0.22);
-  --ef-glow-2: rgba(56, 189, 248, 0.18);
-  --ef-glow-3: rgba(167, 139, 250, 0.14);
+[data-palette="pulse"] {
+  --ef-bg: #f6f2f9;
+  --ef-surface: rgba(255, 255, 255, 0.76);
+  --ef-surface-elevated: rgba(255, 255, 255, 0.92);
+  --ef-border: rgba(168, 85, 247, 0.22);
+  --ef-text: #120b1f;
+  --ef-muted: #5b4d70;
+  --ef-accent-1: #a855f7;
+  --ef-accent-2: #ec4899;
+  --ef-accent-3: #fb7185;
+  --ef-glow-1: rgba(168, 85, 247, 0.28);
+  --ef-glow-2: rgba(236, 72, 153, 0.24);
+  --ef-glow-3: rgba(251, 113, 133, 0.18);
+}
+
+[data-palette="ruby"] {
+  --ef-accent-1: #f43f5e;
+  --ef-accent-2: #fb7185;
+  --ef-accent-3: #f472b6;
+  --ef-glow-1: rgba(244, 63, 94, 0.28);
+  --ef-glow-2: rgba(251, 113, 133, 0.22);
+  --ef-glow-3: rgba(244, 114, 182, 0.16);
+}
+
+[data-palette="violet"] {
+  --ef-accent-1: #818cf8;
+  --ef-accent-2: #a855f7;
+  --ef-accent-3: #e879f9;
+  --ef-glow-1: rgba(129, 140, 248, 0.26);
+  --ef-glow-2: rgba(168, 85, 247, 0.24);
+  --ef-glow-3: rgba(232, 121, 249, 0.16);
 }
 
 [data-palette="sunset"] {
-  --ef-accent-1: #fb7185;
-  --ef-accent-2: #fbbf24;
-  --ef-accent-3: #f472b6;
-  --ef-glow-1: rgba(251, 113, 133, 0.22);
-  --ef-glow-2: rgba(251, 191, 36, 0.18);
-  --ef-glow-3: rgba(244, 114, 182, 0.14);
+  --ef-accent-1: #ec4899;
+  --ef-accent-2: #fb7185;
+  --ef-accent-3: #fbbf24;
+  --ef-glow-1: rgba(236, 72, 153, 0.26);
+  --ef-glow-2: rgba(251, 113, 133, 0.22);
+  --ef-glow-3: rgba(251, 191, 36, 0.16);
 }
 
 [data-palette="ocean"] {
   --ef-accent-1: #22d3ee;
   --ef-accent-2: #60a5fa;
-  --ef-accent-3: #818cf8;
-  --ef-glow-1: rgba(34, 211, 238, 0.22);
-  --ef-glow-2: rgba(96, 165, 250, 0.18);
-  --ef-glow-3: rgba(129, 140, 248, 0.14);
-}
-
-[data-palette="lavender"] {
-  --ef-accent-1: #c084fc;
-  --ef-accent-2: #818cf8;
-  --ef-accent-3: #f472b6;
-  --ef-glow-1: rgba(192, 132, 252, 0.24);
-  --ef-glow-2: rgba(129, 140, 248, 0.18);
-  --ef-glow-3: rgba(244, 114, 182, 0.14);
-}
-
-[data-palette="matcha"] {
-  --ef-accent-1: #4ade80;
-  --ef-accent-2: #2dd4bf;
-  --ef-accent-3: #a3e635;
-  --ef-glow-1: rgba(74, 222, 128, 0.22);
-  --ef-glow-2: rgba(45, 212, 191, 0.18);
-  --ef-glow-3: rgba(163, 230, 53, 0.14);
+  --ef-accent-3: #a78bfa;
+  --ef-glow-1: rgba(34, 211, 238, 0.24);
+  --ef-glow-2: rgba(96, 165, 250, 0.2);
+  --ef-glow-3: rgba(167, 139, 250, 0.16);
 }
 
 .dark {
-  --ef-bg: #080c15;
-  --ef-surface: rgba(17, 25, 42, 0.58);
-  --ef-surface-elevated: rgba(24, 35, 58, 0.74);
+  --ef-bg: #090710;
+  --ef-surface: rgba(24, 17, 38, 0.62);
+  --ef-surface-elevated: rgba(34, 24, 52, 0.78);
   --ef-border: rgba(255, 255, 255, 0.11);
-  --ef-text: #f1f5f9;
-  --ef-muted: #94a3b8;
+  --ef-text: #f8f5ff;
+  --ef-muted: #a699be;
 }
 
 html,
@@ -80,45 +80,45 @@ body {
   transition: background-color 0.35s ease;
 }
 
-/* Chill ambient iOS Liquid Glass background mesh driven by user's palette */
+/* Chill Liquid Glass ambient gradient mesh driven by active palette */
 .dark body {
   background-image:
-    radial-gradient(65% 48% at 12% 0%, var(--ef-glow-1), transparent 72%),
-    radial-gradient(58% 46% at 92% 10%, var(--ef-glow-2), transparent 72%),
-    radial-gradient(55% 42% at 50% 100%, var(--ef-glow-3), transparent 72%);
+    radial-gradient(70% 50% at 10% 0%, var(--ef-glow-1), transparent 70%),
+    radial-gradient(62% 48% at 92% 12%, var(--ef-glow-2), transparent 70%),
+    radial-gradient(60% 45% at 50% 100%, var(--ef-glow-3), transparent 72%);
   background-attachment: fixed;
 }
 
 body {
   background-image:
-    radial-gradient(65% 48% at 12% 0%, var(--ef-glow-1), transparent 72%),
-    radial-gradient(58% 46% at 92% 10%, var(--ef-glow-2), transparent 72%);
+    radial-gradient(70% 50% at 10% 0%, var(--ef-glow-1), transparent 72%),
+    radial-gradient(62% 48% at 92% 12%, var(--ef-glow-2), transparent 72%);
   background-attachment: fixed;
 }
 
 /* Liquid Glass surface utility */
 .liquid-glass {
   background: var(--ef-surface);
-  backdrop-filter: blur(26px) saturate(165%);
-  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(28px) saturate(175%);
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
   border: 1px solid var(--ef-border);
   box-shadow:
-    0 10px 32px rgba(2, 6, 23, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    0 12px 36px rgba(8, 4, 20, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .dark .liquid-glass {
   box-shadow:
-    0 14px 38px rgba(0, 0, 0, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+    0 18px 46px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .ef-gradient-bg {
-  background-image: linear-gradient(135deg, var(--ef-accent-1), var(--ef-accent-2));
+  background-image: linear-gradient(135deg, var(--ef-accent-1), var(--ef-accent-2), var(--ef-accent-3));
 }
 
 .ef-gradient-text {
-  background-image: linear-gradient(135deg, var(--ef-accent-1), var(--ef-accent-2));
+  background-image: linear-gradient(135deg, var(--ef-accent-1), var(--ef-accent-2), var(--ef-accent-3));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -128,7 +128,6 @@ body {
   border-color: var(--ef-border);
 }
 
-/* Prevent iOS Safari auto-zoom on form inputs */
 @media screen and (max-width: 768px) {
   input,
   textarea,
@@ -145,6 +144,6 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: rgba(168, 85, 247, 0.28);
   border-radius: 9999px;
 }
