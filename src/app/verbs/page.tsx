@@ -79,7 +79,14 @@ export default function VerbsLabPage() {
           <Link href="/">
             <Button variant="ghost" size="sm">
               <ArrowLeft className="h-4 w-4" />
-              Volver al Inicio
+              Inicio
+            </Button>
+          </Link>
+
+          <Link href="/practice?topic=tenses">
+            <Button size="sm">
+              <Sparkles className="h-3.5 w-3.5" />
+              Practicar en tarjetas
             </Button>
           </Link>
 
@@ -120,10 +127,10 @@ export default function VerbsLabPage() {
             Expresiones clave explicadas sin enredos
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-            Entiende de una vez cómo funcionan <span className="font-mono text-emerald-400">I have to</span>,{" "}
-            <span className="font-mono text-emerald-400">had known</span>,{" "}
-            <span className="font-mono text-emerald-400">used to</span>,{" "}
-            <span className="font-mono text-emerald-400">make vs do</span> y ponlo a prueba en el quiz.
+            Entiende de una vez cómo funcionan <span className="font-mono text-fuchsia-400">I have to</span>,{" "}
+            <span className="font-mono text-fuchsia-400">had known</span>,{" "}
+            <span className="font-mono text-fuchsia-400">used to</span>,{" "}
+            <span className="font-mono text-fuchsia-400">make vs do</span> y ponlo a prueba en el quiz o en el mazo central.
           </p>
         </div>
 

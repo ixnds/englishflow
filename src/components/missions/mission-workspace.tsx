@@ -841,10 +841,10 @@ export function MissionWorkspace({ missionId }: { missionId: string }) {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-md rounded-3xl border border-emerald-500/40 bg-white dark:bg-[#111827] p-7 text-center space-y-5 shadow-2xl"
+              className="w-full max-w-md rounded-3xl border border-fuchsia-400/40 liquid-glass p-7 text-center space-y-5 shadow-2xl"
             >
-              <div className="mx-auto h-16 w-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
-                <Trophy className="h-8 w-8 text-emerald-400" />
+              <div className="mx-auto h-16 w-16 rounded-2xl ef-gradient-bg flex items-center justify-center shadow-[0_8px_24px_var(--ef-glow-2)]">
+                <Trophy className="h-8 w-8 text-white" />
               </div>
 
               <div className="space-y-1.5">
@@ -852,9 +852,9 @@ export function MissionWorkspace({ missionId }: { missionId: string }) {
                 <h2 className="text-2xl font-extrabold tracking-tight">
                   ¡Gran trabajo, {profile.name || "crack"}! 🎉
                 </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                   Completaste <strong>{mission.title}</strong>. Tu habilidad de{" "}
-                  <span className="font-semibold text-emerald-500">
+                  <span className="font-semibold text-fuchsia-400">
                     {SKILL_LABELS_ES[mission.skill].name}
                   </span>{" "}
                   acaba de subir.
@@ -862,8 +862,20 @@ export function MissionWorkspace({ missionId }: { missionId: string }) {
               </div>
 
               <div className="flex flex-col gap-2.5 pt-2">
+                <Button
+                  size="lg"
+                  className="w-full"
+                  onClick={() => {
+                    setCelebration(null);
+                    router.push("/practice");
+                  }}
+                >
+                  Seguir en Tarjetas Adaptativas (Practicar)
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
                 {nextMission && (
                   <Button
+                    variant="secondary"
                     size="lg"
                     className="w-full"
                     onClick={() => {
@@ -876,7 +888,7 @@ export function MissionWorkspace({ missionId }: { missionId: string }) {
                   </Button>
                 )}
                 <Button
-                  variant={nextMission ? "outline" : "default"}
+                  variant="outline"
                   size="lg"
                   className="w-full"
                   onClick={() => {
@@ -885,7 +897,7 @@ export function MissionWorkspace({ missionId }: { missionId: string }) {
                   }}
                 >
                   <Home className="h-4 w-4" />
-                  Volver al Dashboard
+                  Volver al Inicio
                 </Button>
               </div>
             </motion.div>

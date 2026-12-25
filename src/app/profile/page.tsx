@@ -24,6 +24,7 @@ import {
   computeAchievements,
 } from "@/lib/mock-data";
 import { THEME_PALETTES } from "@/lib/palettes";
+import { getAdaptiveInsights } from "@/lib/adaptive-engine";
 import { SkillRadar } from "@/components/dashboard/skill-radar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -39,6 +40,7 @@ export default function ProfilePage() {
     hasActiveAccount,
     hydrated,
     palette,
+    adaptive,
     setPalette,
     selectAccount,
     signOutToSwitcher,
@@ -74,6 +76,7 @@ export default function ProfilePage() {
 
   const achievements = computeAchievements(profile);
   const unlockedCount = achievements.filter((a) => a.unlocked).length;
+  const insights = getAdaptiveInsights(adaptive);
 
   const handleSaveDetails = (e: React.FormEvent) => {
     e.preventDefault();
@@ -134,16 +137,22 @@ export default function ProfilePage() {
                     Racha {profile.streakDays} días
                   </span>
                   <span className="text-slate-500">·</span>
-                  <span className="text-emerald-500 font-semibold">
+                  <span className="text-fuchsia-400 font-semibold">
                     {profile.totalXp} XP
                   </span>
                   <span className="text-slate-500">·</span>
-                  <span>{(profile.frictionCards ?? []).length} frases guardadas</span>
+                  <span>{adaptive.totalCardsAnswered} tarjetas practicadas</span>
                 </div>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-2">
+              <Link href="/practice">
+                <Button size="sm">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Ir a Practicar ({insights.cardsRemainingToday > 0 ? `${insights.cardsRemainingToday} hoy` : "✓"})
+                </Button>
+              </Link>
               <Button
                 variant="secondary"
                 size="sm"

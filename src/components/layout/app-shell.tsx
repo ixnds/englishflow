@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BookOpenCheck,
+  Compass,
   Flame,
   Layers,
   Moon,
@@ -13,14 +14,24 @@ import {
   User,
 } from "lucide-react";
 import { useAppState } from "@/components/providers/app-state-provider";
+import { getAdaptiveInsights } from "@/lib/adaptive-engine";
 import { THEME_PALETTES } from "@/lib/palettes";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { cn } from "@/lib/utils";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { profile, theme, palette, toggleTheme, setPalette, triggerEmote } =
-    useAppState();
+  const {
+    profile,
+    adaptive,
+    theme,
+    palette,
+    toggleTheme,
+    setPalette,
+    triggerEmote,
+  } = useAppState();
+
+  const insights = getAdaptiveInsights(adaptive);
 
   const handleCyclePalette = () => {
     const idx = THEME_PALETTES.findIndex((p) => p.id === palette);
@@ -34,52 +45,84 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     });
   };
 
-  const navItems = [
-    { href: "/", label: "Aprender", icon: Layers, match: pathname === "/" },
-    {
-      href: "/verbs",
-      label: "Verbos y Quiz",
-      icon: BookOpenCheck,
-      match: pathname.startsWith("/verbs") || pathname.startsWith("/mission"),
-    },
-    {
-      href: "/profile",
-      label: "Perfil",
-      icon: User,
-      match: pathname === "/profile" || pathname === "/schedule",
-    },
-  ];
+  const isHome = pathname === "/";
+  const isPractice = pathname.startsWith("/practice");
+  const isVerbs = pathname.startsWith("/verbs") || pathname.startsWith("/mission");
+  const isProfile = pathname === "/profile" || pathname === "/schedule";
 
   return (
-    <div className="min-h-screen flex flex-col pb-24 md:pb-10">
+    <div className="min-h-screen flex flex-col pb-28 md:pb-10">
       {/* Ultra-Clean Liquid Glass Top Header */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#f6f2f9]/80 dark:bg-[#090710]/75 backdrop-blur-2xl pt-[env(safe-area-inset-top)]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-5">
             <Link href="/" className="group focus:outline-none">
               <BrandLogo subtitle={`Nivel ${profile.level} · ${profile.totalXp} XP`} />
             </Link>
 
-            {/* Clean 3-tab Desktop Nav */}
-            <nav className="hidden md:flex items-center gap-1" aria-label="Navegación principal">
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={cn(
-                      "inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all",
-                      item.match
-                        ? "ef-gradient-bg text-white shadow-[0_4px_18px_var(--ef-glow-2)]"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-white/[0.06]"
-                    )}
-                  >
-                    <Icon className="h-4 w-4" />
-                    {item.label}
-                  </Link>
-                );
-              })}
+            {/* Desktop Nav with Highlighted Center Practice Pill */}
+            <nav
+              className="hidden md:flex items-center gap-1.5"
+              aria-label="Navegación principal"
+            >
+              <Link
+                href="/"
+                className={cn(
+                  "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all",
+                  isHome
+                    ? "bg-white/12 text-slate-900 dark:text-white border border-white/15"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-white/[0.06]"
+                )}
+              >
+                <Compass className="h-4 w-4" />
+                Inicio
+              </Link>
+
+              <Link
+                href="/practice"
+                className={cn(
+                  "inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-extrabold transition-all ef-gradient-bg text-white shadow-[0_6px_22px_var(--ef-glow-2)] hover:brightness-110 active:scale-[0.98]",
+                  isPractice && "ring-2 ring-white/50 scale-[1.03]"
+                )}
+              >
+                <Layers className="h-4 w-4" />
+                Practicar
+                {insights.cardsRemainingToday > 0 ? (
+                  <span className="ml-0.5 rounded-full bg-black/25 px-1.5 py-0.5 text-[10px] font-mono">
+                    {insights.cardsRemainingToday}
+                  </span>
+                ) : (
+                  <span className="ml-0.5 rounded-full bg-emerald-400/30 px-1.5 py-0.5 text-[10px]">
+                    ✓
+                  </span>
+                )}
+              </Link>
+
+              <Link
+                href="/verbs"
+                className={cn(
+                  "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all",
+                  isVerbs
+                    ? "bg-white/12 text-slate-900 dark:text-white border border-white/15"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-white/[0.06]"
+                )}
+              >
+                <BookOpenCheck className="h-4 w-4" />
+                Guía Verbos
+              </Link>
+
+              <Link
+                href="/profile"
+                className={cn(
+                  "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all",
+                  isProfile
+                    ? "bg-white/12 text-slate-900 dark:text-white border border-white/15"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-white/[0.06]"
+                )}
+              >
+                <User className="h-4 w-4" />
+                Perfil
+              </Link>
             </nav>
           </div>
 
@@ -134,30 +177,91 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <div className="flex-1">{children}</div>
 
-      {/* Minimal 3-Tab iOS Liquid Glass Bottom Bar */}
+      {/* iOS Liquid Glass Bottom Dock with Hero Tinder-Style Center Button */}
       <nav
         aria-label="Navegación móvil"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/10 bg-[#f6f2f9]/90 dark:bg-[#090710]/85 backdrop-blur-2xl px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/12 bg-[#f6f2f9]/92 dark:bg-[#090710]/90 backdrop-blur-2xl px-4 pt-1.5 pb-[calc(0.55rem+env(safe-area-inset-bottom))]"
       >
-        <div className="grid grid-cols-3 gap-2 max-w-md mx-auto">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
+        <div className="grid grid-cols-3 items-end max-w-md mx-auto">
+          {/* Left Tab: Inicio */}
+          <Link
+            href="/"
+            className={cn(
+              "flex flex-col items-center justify-center gap-1 rounded-2xl py-2 min-h-[48px] text-[11px] font-bold transition-colors",
+              isHome
+                ? "text-fuchsia-500 dark:text-fuchsia-300"
+                : "text-slate-500 dark:text-slate-400"
+            )}
+          >
+            <Compass className={cn("h-5 w-5", isHome && "scale-110 transition-transform")} />
+            <span>Inicio</span>
+          </Link>
+
+          {/* CENTER HERO BUTTON: Tinder-Style Elevated Practice Orb */}
+          <div className="flex flex-col items-center -mt-7">
+            <Link
+              href="/practice"
+              aria-label="Practicar tarjetas estilo Tinder"
+              className="group relative flex flex-col items-center focus:outline-none"
+            >
+              {/* Soft animated glow halo when daily goal is still open */}
+              {!adaptive.daily.goalMet && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 h-16 w-16 rounded-[22px] ef-gradient-bg opacity-45 blur-md animate-pulse"
+                />
+              )}
+
+              <div
                 className={cn(
-                  "flex flex-col items-center justify-center gap-1 rounded-2xl py-2 min-h-[48px] text-[11px] font-bold transition-all",
-                  item.match
-                    ? "ef-gradient-bg text-white shadow-[0_4px_18px_var(--ef-glow-2)]"
-                    : "text-slate-500 dark:text-slate-400"
+                  "relative flex h-16 w-16 items-center justify-center rounded-[22px] ef-gradient-bg text-white ring-4 ring-[#f6f2f9] dark:ring-[#090710] shadow-[0_10px_30px_rgba(236,72,153,0.55)] transition-transform duration-200 group-active:scale-95",
+                  isPractice ? "scale-105 ring-fuchsia-300/40" : "hover:scale-105"
                 )}
               >
-                <Icon className="h-4 w-4" />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
+                {/* Stacked Tinder cards vector badge */}
+                <div className="relative flex items-center justify-center">
+                  <Flame className="h-7 w-7 fill-white/25 text-white drop-shadow" />
+                </div>
+
+                {/* Live remaining cards badge */}
+                <span
+                  className={cn(
+                    "absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1 rounded-full text-[10px] font-mono font-extrabold flex items-center justify-center border-2 border-[#f6f2f9] dark:border-[#090710] shadow",
+                    adaptive.daily.goalMet
+                      ? "bg-emerald-500 text-white"
+                      : "bg-slate-950 text-fuchsia-200"
+                  )}
+                >
+                  {adaptive.daily.goalMet ? "✓" : insights.cardsRemainingToday}
+                </span>
+              </div>
+
+              <span
+                className={cn(
+                  "mt-1 text-[11px] font-extrabold tracking-tight",
+                  isPractice
+                    ? "ef-gradient-text"
+                    : "text-slate-700 dark:text-slate-200"
+                )}
+              >
+                Practicar
+              </span>
+            </Link>
+          </div>
+
+          {/* Right Tab: Perfil */}
+          <Link
+            href="/profile"
+            className={cn(
+              "flex flex-col items-center justify-center gap-1 rounded-2xl py-2 min-h-[48px] text-[11px] font-bold transition-colors",
+              isProfile
+                ? "text-fuchsia-500 dark:text-fuchsia-300"
+                : "text-slate-500 dark:text-slate-400"
+            )}
+          >
+            <User className={cn("h-5 w-5", isProfile && "scale-110 transition-transform")} />
+            <span>Perfil</span>
+          </Link>
         </div>
       </nav>
     </div>

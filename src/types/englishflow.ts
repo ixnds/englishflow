@@ -15,6 +15,62 @@ export type ReminderChannel = "app_push" | "email" | "ics_manual" | "none";
 
 export type ThemePaletteId = "pulse" | "ruby" | "violet" | "sunset" | "ocean";
 
+export type PracticeTopicId =
+  | "verb_to_be"
+  | "tenses"
+  | "participles"
+  | "modals_aux"
+  | "daily_life"
+  | "formal_questions"
+  | "traps_false_friends"
+  | "listening_real";
+
+export type PracticeCardStyle =
+  | "multiple_choice"
+  | "fill_blank"
+  | "spot_mistake"
+  | "audio_challenge"
+  | "formal_upgrade";
+
+export interface CardMemoryStat {
+  seen: number;
+  correct: number;
+  wrong: number;
+  streak: number;
+  ease: number;
+  nextDueAt: number;
+  avgResponseMs: number;
+  lastAnsweredAt: string;
+}
+
+export interface TopicMasteryStat {
+  attempts: number;
+  correct: number;
+  masteryPct: number;
+  xpEarned: number;
+  lastPracticedAt?: string;
+}
+
+export interface DailyDisciplineLog {
+  dateKey: string;
+  cardsAnswered: number;
+  cardsCorrect: number;
+  xpEarned: number;
+  dailyCardGoal: number;
+  goalMet: boolean;
+  bestCombo: number;
+}
+
+export interface AdaptiveLearningState {
+  cardStats: Record<string, CardMemoryStat>;
+  topicStats: Record<PracticeTopicId, TopicMasteryStat>;
+  styleAffinity: Record<PracticeCardStyle, { attempts: number; correct: number }>;
+  daily: DailyDisciplineLog;
+  totalCardsAnswered: number;
+  totalCardsCorrect: number;
+  currentDifficultyTier: 1 | 2 | 3;
+}
+
 export interface SkillTrack {
   id: SkillTrackId;
   name: string;
@@ -133,6 +189,7 @@ export interface UserProfile {
   diagnostic?: DiagnosticReport;
   lastQuizScorePct?: number;
   themePalette?: ThemePaletteId;
+  adaptive?: AdaptiveLearningState;
   frictionCards: SrsCard[];
 }
 

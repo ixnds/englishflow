@@ -8,9 +8,16 @@ import {
   getInitialSkillsForLevel,
 } from "@/lib/mock-data";
 import { loadAccountsStore, saveAccountsStore } from "@/lib/storage";
+import {
+  AdaptiveAnswerOutcome,
+  ensureFreshAdaptiveState,
+  recordAdaptiveAnswer,
+} from "@/lib/adaptive-engine";
+import { PracticeCard } from "@/lib/practice-bank";
 import { EmoteBurst, EmoteOverlay } from "@/components/ui/emote-overlay";
 import {
   AccountsStore,
+  AdaptiveLearningState,
   CEFRLevel,
   CalendarSession,
   MissionId,
@@ -28,6 +35,7 @@ interface AppStateContextValue {
   hydrated: boolean;
   theme: "dark" | "light";
   palette: ThemePaletteId;
+  adaptive: AdaptiveLearningState;
   sessions: CalendarSession[];
   toggleTheme: () => void;
   setPalette: (palette: ThemePaletteId) => void;
@@ -45,6 +53,12 @@ interface AppStateContextValue {
   toggleExpressMode: (enabled: boolean) => void;
   completeMission: (missionId: MissionId) => { xpGained: number; alreadyDone: boolean };
   recordSwipeMastery: (skill: SkillKey, xpEarned: number) => void;
+  recordPracticeAnswer: (params: {
+    card: PracticeCard;
+    isCorrect: boolean;
+    responseMs: number;
+    combo: number;
+  }) => AdaptiveAnswerOutcome;
   useStreakShield: () => boolean;
   recordQuizResult: (scorePct: number, xpEarned: number) => void;
   triggerEmote: (burst: Omit<EmoteBurst, "id">) => void;
@@ -231,6 +245,15 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     return { xpGained: xpGain, alreadyDone: false };
   };
 
+  const adaptive = useMemo(
+    () =>
+      ensureFreshAdaptiveState(
+        activeProfile.adaptive,
+        activeProfile.dailyGoalMin ?? 30
+      ),
+    [activeProfile.adaptive, activeProfile.dailyGoalMin]
+  );
+
   const recordSwipeMastery = (skill: SkillKey, xpEarned: number) => {
     updateActiveProfile((curr) => ({
       ...curr,
@@ -241,6 +264,63 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         [skill]: Math.min(100, curr.skills[skill] + 2),
       },
     }));
+  };
+
+  const recordPracticeAnswer = (params: {
+    card: PracticeCard;
+    isCorrect: boolean;
+    responseMs: number;
+    combo: number;
+  }): AdaptiveAnswerOutcome => {
+    const outcome = recordAdaptiveAnswer({
+      state: adaptive,
+      card: params.card,
+      isCorrect: params.isCorrect,
+      responseMs: params.responseMs,
+      combo: params.combo,
+      dailyGoalMin: activeProfile.dailyGoalMin ?? 30,
+    });
+
+    updateActiveProfile((curr) => ({
+      ...curr,
+      adaptive: outcome.nextState,
+      totalXp: curr.totalXp + outcome.xpBreakdown.total,
+      streakDays: outcome.justMetDailyGoal
+        ? Math.max(1, curr.streakDays + 1)
+        : Math.max(1, curr.streakDays),
+      skills: {
+        ...curr.skills,
+        [params.card.skill]: Math.min(
+          100,
+          curr.skills[params.card.skill] + (params.isCorrect ? 2 : 0)
+        ),
+      },
+    }));
+
+    if (outcome.justMetDailyGoal) {
+      triggerEmote({
+        emoji: "🏆",
+        title: "¡Meta diaria cumplida! +50 XP",
+        subtitle: "Disciplina desbloqueada · Racha asegurada hoy.",
+        tone: "emerald",
+      });
+    } else if (params.isCorrect && params.combo >= 5 && params.combo % 5 === 0) {
+      triggerEmote({
+        emoji: "👑",
+        title: `¡Racha imparable x${params.combo}!`,
+        subtitle: `+${outcome.xpBreakdown.total} XP · El sistema sube tu nivel.`,
+        tone: "emerald",
+      });
+    } else if (params.isCorrect && params.combo === 3) {
+      triggerEmote({
+        emoji: "🔥",
+        title: "¡Combo x3 encendido!",
+        subtitle: `+${outcome.xpBreakdown.total} XP · Ritmo perfecto.`,
+        tone: "amber",
+      });
+    }
+
+    return outcome;
   };
 
   const useStreakShield = (): boolean => {
@@ -366,6 +446,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         hydrated,
         theme,
         palette,
+        adaptive,
         sessions,
         toggleTheme,
         setPalette,
@@ -378,6 +459,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         toggleExpressMode,
         completeMission,
         recordSwipeMastery,
+        recordPracticeAnswer,
         useStreakShield,
         recordQuizResult,
         triggerEmote,
